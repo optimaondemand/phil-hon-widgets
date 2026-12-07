@@ -25,7 +25,7 @@
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
     .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
     .widget-reset:hover { background: #FDF3E3; }
-</style>
+ (before </style>
 </head>
 <body>
 <div class="canvas-frame">
@@ -372,6 +372,21 @@
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Euthyphro tries again with something genuinely general: &ldquo;Piety, then, is that which is dear to the gods, and impiety is that which is not dear to them.&rdquo; <em>(Euthyphro, 7a)</em> This is a real improvement: rather than pointing to a particular act, Euthyphro offers a criterion that could apply to any action.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">But Socrates identifies a problem using something Euthyphro has already conceded: the gods quarrel, and what they quarrel about is precisely questions of justice and right, the same questions at issue in Euthyphro's case. If different gods love and hate the same things, then on Euthyphro's own definition, one and the same act would be both pious and impious at once: &ldquo;Then the same things are hated by the gods and loved by the gods, and are both hateful and dear to them? And upon this view the same things, Euthyphro, will be pious and also impious?&rdquo; <em>(Euthyphro, 8a)</em></p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Being loved by a god turns out not to be a <strong>sufficient</strong> condition for piety: it does not guarantee the act is pious, because the very same act can also be hated by a different god. A definition that makes the same act both pious and impious is not a definition at all. It has failed to distinguish the very things it was supposed to define.</p>
+            <div class="optima-widget ow-order" data-done="That is the whole argument. Socrates used only what Euthyphro had already agreed to, and it was enough to sink the definition." data-nudge="Not the next step yet. Which step has to come before it? Reread this part's second paragraph.">
+          <div class="widget-kicker">&#9889; TRY IT &middot; BUILD SOCRATES' ARGUMENT</div>
+          <div class="widget-question">Tap the steps of Socrates' argument against Definition Two in order. Start with the definition itself.</div>
+          <div class="ow-pool">
+            <button class="ow-chip" data-i="0" data-pos="4">On that definition, the same act would be both pious and impious</button>
+            <button class="ow-chip" data-i="1" data-pos="2">They quarrel about justice and right, the same questions at issue in Euthyphro's case</button>
+            <button class="ow-chip" data-i="2" data-pos="5">So being loved by a god does not guarantee that an act is pious: the definition is not sufficient</button>
+            <button class="ow-chip" data-i="3" data-pos="0">Euthyphro defines piety as what is dear to the gods</button>
+            <button class="ow-chip" data-i="4" data-pos="3">So the same act can be loved by one god and hated by another</button>
+            <button class="ow-chip" data-i="5" data-pos="1">Euthyphro has already agreed that the gods quarrel</button>
+          </div>
+          <ol class="ow-line"></ol>
+          <div class="widget-feedback"></div>
+          <button class="widget-reset">Reset</button>
+        </div>
     </div>
 
     <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -477,6 +492,99 @@
       return;
     }
   });
+})();
+</script>
+
+<script>
+/* Optima lesson widgets: sort, order, reveal, step (copied from the history-course engine, variant 1). Added beside the reflect/select script above. */
+(function () {
+  'use strict';
+  function $all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function showFb(w, text, kind) {
+    var fb = w.querySelector('.widget-feedback');
+    if (!fb) return;
+    fb.textContent = text;
+    fb.className = 'widget-feedback show' + (kind ? ' ' + kind : '');
+  }
+  function stepTo(w, n) {
+    var frames = $all(w, '.ow-frame');
+    n = Math.max(0, Math.min(frames.length - 1, n));
+    frames.forEach(function (f, i) { f.classList.toggle('on', i === n); });
+    w.setAttribute('data-frame', String(n));
+    var c = w.querySelector('.ow-step-count');
+    if (c) c.textContent = 'Step ' + (n + 1) + ' of ' + frames.length;
+    var back = w.querySelector('.ow-back'), next = w.querySelector('.ow-next');
+    if (back) back.disabled = n === 0;
+    if (next) next.disabled = n === frames.length - 1;
+  }
+  function resetExtra(w) {
+    $all(w, 'details').forEach(function (d) { d.removeAttribute('open'); });
+    var line = w.querySelector('.ow-line');
+    if (line) { line.innerHTML = ''; w.setAttribute('data-next', '0'); }
+    var pool = w.querySelector('.ow-pool');
+    if (pool) {
+      $all(w, '.ow-chip').sort(function (a, b) { return a.getAttribute('data-i') - b.getAttribute('data-i'); })
+        .forEach(function (c) { c.classList.remove('placed', 'selected'); pool.appendChild(c); });
+    }
+    $all(w, '.ow-bin-items').forEach(function (u) { u.innerHTML = ''; });
+    if ($all(w, '.ow-frame').length) stepTo(w, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var reset = t.closest('.widget-reset');
+    if (reset) { resetExtra(reset.closest('.optima-widget')); return; }
+    var w = t.closest('.optima-widget');
+    if (!w) return;
+
+    var chip = t.closest('.ow-order .ow-chip');
+    if (chip) {
+      var next = parseInt(w.getAttribute('data-next') || '0', 10);
+      var total = $all(w, '.ow-chip').length;
+      if (parseInt(chip.getAttribute('data-pos'), 10) === next) {
+        chip.classList.add('placed');
+        var li = document.createElement('li');
+        li.textContent = chip.textContent;
+        w.querySelector('.ow-line').appendChild(li);
+        w.setAttribute('data-next', String(next + 1));
+        if (next + 1 === total) showFb(w, w.getAttribute('data-done') || 'That is the whole sequence.', 'correct');
+        else showFb(w, 'Yes. What came next?', 'correct');
+      } else {
+        showFb(w, w.getAttribute('data-nudge') || 'Not the next one. Think about what had to come first.', 'incorrect');
+      }
+      return;
+    }
+
+    var sortChip = t.closest('.ow-sort .ow-chip');
+    if (sortChip) {
+      var was = sortChip.classList.contains('selected');
+      $all(w, '.ow-chip').forEach(function (c) { c.classList.remove('selected'); });
+      if (!was) sortChip.classList.add('selected');
+      return;
+    }
+    var binBtn = t.closest('.ow-sort .ow-bin-btn');
+    if (binBtn) {
+      var sel = w.querySelector('.ow-chip.selected');
+      if (!sel) { showFb(w, 'Tap one of the items first, then tap the group where it belongs.', ''); return; }
+      var bin = binBtn.closest('.ow-bin');
+      if (sel.getAttribute('data-bin') === bin.getAttribute('data-bin')) {
+        sel.classList.remove('selected');
+        sel.classList.add('placed');
+        var item = document.createElement('li');
+        item.textContent = sel.textContent;
+        bin.querySelector('.ow-bin-items').appendChild(item);
+        var left = $all(w, '.ow-chip:not(.placed)').length;
+        showFb(w, (sel.getAttribute('data-why') || 'Right.') + (left ? '' : ' ' + (w.getAttribute('data-done') || 'All sorted.')), 'correct');
+      } else {
+        showFb(w, sel.getAttribute('data-hint') || 'Not that group. Look again at what the lesson says.', 'incorrect');
+      }
+      return;
+    }
+
+    if (t.closest('.ow-back')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) - 1); return; }
+    if (t.closest('.ow-next')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) + 1); return; }
+  });
+  function initAll() { $all(document, '.ow-step').forEach(function (w) { stepTo(w, 0); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll); else initAll();
 })();
 </script>
 
