@@ -5,26 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Philosophy Honors &mdash; Lesson 3b</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F5F8F9; }
     .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #ECF6F7 0%, #F6F9FA 100%); border: 1px solid #CCDCDE; border-left: 5px solid #4899A9; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #366D79; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #132A3D; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D2DFE6; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #132A3D; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D2DFE6; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #132A3D; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F5F8F9; border-color: #76C3C7; }
+    .widget-options button.selected { background: #132A3D; color: #FFFFFF; border-color: #132A3D; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C18F32; padding: 10px 14px; font-size: 15px; color: #1E2E3C; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #C18F32; color: #C18F32; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FCF3E4; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
  (before </style>
@@ -61,20 +61,23 @@
 -->
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #ECF6F7 0%, #F6F9FA 100%); border: 1px solid #CCDCDE; border-left: 5px solid #4899A9; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #366D79; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
-    #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
-    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-play { background: #132A3D; color: #FFFFFF; border: 1.5px solid #132A3D; }
+    #ora-play:hover:enabled { background: #214058; }
+    #ora-play:disabled { background: #D2DFE6; border-color: #D2DFE6; color: #6F8695; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #132A3D; border: 1.5px solid #D2DFE6; }
+    #ora-stop:hover:enabled { background: #F5F8F9; border-color: #76C3C7; }
+    #ora-stop:disabled { color: #999; border-color: #E5EDF1; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #6F8695; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #132A3D; border: 1.5px solid #D2DFE6; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FCF3E4 !important; box-shadow: inset 4px 0 0 #C18F32; border-radius: 4px; transition: background 0.2s; }
+    /* ---- Optima themed skin: Aegean (ornament band) ---- */
+    .th-band { height: 18px; background-color: #FFFFFF; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='18' viewBox='0 0 32 18'%3E%3Cpath d='M0 11q8-10 16 0t16 0' fill='none' stroke='%232F6B73' stroke-width='1.8'/%3E%3Cpath d='M0 15q8-6 16 0t16 0' fill='none' stroke='%232F6B73' stroke-width='1' opacity='.5'/%3E%3Ccircle cx='8' cy='4.5' r='1.6' fill='%23D0A04A'/%3E%3Ccircle cx='24' cy='4.5' r='1.6' fill='%23D0A04A'/%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: center; border-bottom: 1px solid #E3E7EE; }
+    .th-band.th-foot { border-bottom: 0; border-top: 1px solid #E3E7EE; }
 </style>
     <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
@@ -260,83 +263,84 @@
 </div>
 <!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
 
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+<div style="background: #132A3D; border-bottom: 5px solid #76C3C7; padding: 22px 34px;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
         <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
         <div>
             <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+            <div style="font-size: 12px; color: #76C3C7;">An Education Experience Company</div>
         </div>
     </div>
     <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">PHILOSOPHY HONORS</div>
 </div>
+<div class="th-band"></div>
 
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 1</div>
+<div style="background: #FFFFFF; border-bottom: 2px solid #D2DFE6; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D2DFE6;">
+        <div style="font-size: 11px; color: #6F8695; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #132A3D;">Q1 &middot; Module 1</div>
         <div style="font-size: 12px; color: #666;">An Invitation to Philosophy</div>
     </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 3b</div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D2DFE6;">
+        <div style="font-size: 11px; color: #6F8695; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #132A3D;">Lesson 3b</div>
     </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">The Paradox of Inquiry, and Aporia</div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D2DFE6;">
+        <div style="font-size: 11px; color: #6F8695; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #132A3D; font-style: italic;">The Paradox of Inquiry, and Aporia</div>
     </div>
     <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">An Invitation to Philosophy</div>
+        <div style="font-size: 11px; color: #6F8695; margin-bottom: 4px;">Module Theme</div>
+        <div style="font-size: 16px; color: #132A3D;">An Invitation to Philosophy</div>
     </div>
 </div>
 
 <div style="padding: 24px 34px;">
 
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 3b</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">The Paradox of Inquiry, and Aporia</div>
+    <div style="background: #EFF4F7; border-left: 5px solid #132A3D; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #132A3D; margin-bottom: 6px;">Lesson 3b</div>
+        <div style="font-size: 22px; color: #132A3D; margin-bottom: 4px;">The Paradox of Inquiry, and Aporia</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">How can you look for something if you don't already know what it is?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Lesson 3a ended at an impasse. Meno had offered three definitions of virtue, and Socrates showed that none of them answered the question. Instead of trying a fourth, Meno asks whether the whole project of inquiry makes sense at all: &ldquo;How on earth are you going to set up something you don't know as the object of your search?&rdquo; <em>(Meno, 80d)</em> This is Meno's Paradox, one of the most genuinely troubling puzzles in philosophy. This lesson takes the paradox seriously, and then asks what the discomfort of not knowing, <em>aporia</em>, is actually good for.</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #C18F32; border: 1px solid #D2DFE6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C18F32; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #132A3D; font-style: italic; margin-bottom: 10px;">How can you look for something if you don't already know what it is?</div>
+        <div style="font-size: 18px; color: #1E2E3C; line-height: 1.65;">Lesson 3a ended at an impasse. Meno had offered three definitions of virtue, and Socrates showed that none of them answered the question. Instead of trying a fourth, Meno asks whether the whole project of inquiry makes sense at all: &ldquo;How on earth are you going to set up something you don't know as the object of your search?&rdquo; <em>(Meno, 80d)</em> This is Meno's Paradox, one of the most genuinely troubling puzzles in philosophy. This lesson takes the paradox seriously, and then asks what the discomfort of not knowing, <em>aporia</em>, is actually good for.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFFFF; border: 1px solid #D2DFE6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C18F32; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> state Meno's Paradox and explain why it makes inquiry seem impossible.</div>
-        </div>
-        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> define <em>aporia</em> and distinguish it from ordinary ignorance.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C18F32; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #1E2E3C; line-height: 1.65;"><strong>I will be able to</strong> state Meno's Paradox and explain why it makes inquiry seem impossible.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain why Socrates treats aporia as progress rather than defeat.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C18F32; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #1E2E3C; line-height: 1.65;"><strong>I will be able to</strong> define <em>aporia</em> and distinguish it from ordinary ignorance.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C18F32; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #1E2E3C; line-height: 1.65;"><strong>I will be able to</strong> explain why Socrates treats aporia as progress rather than defeat.</div>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED FOR THIS LESSON</div>
-        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Plato's <em>Meno</em>, assigned excerpt: &ldquo;The Paradox and Recollection&rdquo; (first half)</div>
+    <div style="background: #FFFFFF; border: 1px solid #D2DFE6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C18F32; margin-bottom: 14px;">&#128203; WHAT YOU NEED FOR THIS LESSON</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D2DFE6; padding-left: 14px;"><span style="color: #C18F32; font-size: 18px; flex-shrink: 0;">&#9654;</span>
+            <div style="font-size: 18px; color: #1E2E3C; line-height: 1.6;">Plato's <em>Meno</em>, assigned excerpt: &ldquo;The Paradox and Recollection&rdquo; (first half)</div>
         </div>
     </div>
 
-    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 12px;">&#128214; PRIMARY SOURCE</div>
-        <div style="font-size: 18px; color: #0E1C42; line-height: 1.65; margin-bottom: 14px;">Read <em>The Paradox and Recollection</em> before you continue.</div>
-        <iframe src="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_03_Reading_2_The_Paradox_and_Recollection_1.pdf" width="100%" height="500" style="border: 1px solid #D0D9E8; border-radius: 6px; display: block;" loading="lazy"></iframe>
-        <div style="margin-top: 10px; font-size: 14px; color: #666;">If the reading does not load, <a href="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_03_Reading_2_The_Paradox_and_Recollection_1.pdf" target="_blank" style="color: #1B6A94;">open it in a new tab</a>.</div>
+    <div style="background: #ECF6F7; border-left: 5px solid #4899A9; border-top: 3px solid #76C3C7; border-radius: 6px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #366D79; margin-bottom: 12px;">&#128214; PRIMARY SOURCE</div>
+        <div style="font-size: 18px; color: #132A3D; line-height: 1.65; margin-bottom: 14px;">Read <em>The Paradox and Recollection</em> before you continue.</div>
+        <iframe src="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_03_Reading_2_The_Paradox_and_Recollection_1.pdf" width="100%" height="500" style="border: 1px solid #D2DFE6; border-radius: 6px; display: block;" loading="lazy"></iframe>
+        <div style="margin-top: 10px; font-size: 14px; color: #666;">If the reading does not load, <a href="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_03_Reading_2_The_Paradox_and_Recollection_1.pdf" target="_blank" style="color: #366D79;">open it in a new tab</a>.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; THE PARADOX STATED</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #C18F32; border: 1px solid #D2DFE6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C18F32; margin-bottom: 14px;">&#128218; PART 1 &middot; THE PARADOX STATED</div>
 
         <div class="optima-widget ow-reflect">
           <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
@@ -350,33 +354,33 @@
           <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The paradox can be stated simply. Inquiry, searching for knowledge, requires that you not already have the thing you are searching for. If you already know what virtue is, no inquiry is needed. But if you do not know what virtue is at all, you cannot even recognize it when you find it. How would you know you had found virtue if you had no idea what you were looking for?</p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The puzzle arises from a strict either/or: either you know the thing or you do not. If you know it, no inquiry is needed. If you do not know it, inquiry is impossible. This seems to make the <em>Meno</em>'s project, and by extension all philosophical inquiry, self-defeating. Genuine inquiry seems to require something in between: knowing enough to recognize the thing, but not knowing so much that no search is necessary.</p>
+        <p style="font-size: 17px; color: #1E2E3C; line-height: 1.65; margin: 0 0 10px 0;">The paradox can be stated simply. Inquiry, searching for knowledge, requires that you not already have the thing you are searching for. If you already know what virtue is, no inquiry is needed. But if you do not know what virtue is at all, you cannot even recognize it when you find it. How would you know you had found virtue if you had no idea what you were looking for?</p>
+        <p style="font-size: 17px; color: #1E2E3C; line-height: 1.65; margin: 0 0 10px 0;">The puzzle arises from a strict either/or: either you know the thing or you do not. If you know it, no inquiry is needed. If you do not know it, inquiry is impossible. This seems to make the <em>Meno</em>'s project, and by extension all philosophical inquiry, self-defeating. Genuine inquiry seems to require something in between: knowing enough to recognize the thing, but not knowing so much that no search is necessary.</p>
             <div class="optima-widget ow-step">
           <div class="widget-kicker">&#9889; TRY IT &middot; STEP THROUGH THE PARADOX</div>
           <div class="widget-question">Tap Next to follow the paradox one step at a time.</div>
-          <div class="ow-frame on"><p style="font-size: 16px; color: #0E1C42; line-height: 1.55; margin: 0 0 12px 0;"><strong>1. Inquiry means searching for something you do not yet have.</strong> Here the thing is knowledge of what virtue is.</p></div>
-          <div class="ow-frame"><p style="font-size: 16px; color: #0E1C42; line-height: 1.55; margin: 0 0 12px 0;"><strong>2. Suppose you already know it.</strong> Then no inquiry is needed.</p></div>
-          <div class="ow-frame"><p style="font-size: 16px; color: #0E1C42; line-height: 1.55; margin: 0 0 12px 0;"><strong>3. Suppose you do not know it at all.</strong> Then you could not recognize it even if you found it. How would you know you had found virtue if you had no idea what you were looking for?</p></div>
-          <div class="ow-frame"><p style="font-size: 16px; color: #0E1C42; line-height: 1.55; margin: 0 0 12px 0;"><strong>4. Either way, inquiry seems impossible.</strong> The puzzle is a strict either/or: you know the thing or you do not. That makes the Meno&rsquo;s project, and all philosophical inquiry, look self-defeating.</p></div>
-          <div class="ow-frame"><p style="font-size: 16px; color: #0E1C42; line-height: 1.55; margin: 0 0 12px 0;"><strong>5. What would get you out?</strong> Something in between: knowing enough to recognize the thing, but not so much that no search is needed.</p></div>
+          <div class="ow-frame on"><p style="font-size: 16px; color: #132A3D; line-height: 1.55; margin: 0 0 12px 0;"><strong>1. Inquiry means searching for something you do not yet have.</strong> Here the thing is knowledge of what virtue is.</p></div>
+          <div class="ow-frame"><p style="font-size: 16px; color: #132A3D; line-height: 1.55; margin: 0 0 12px 0;"><strong>2. Suppose you already know it.</strong> Then no inquiry is needed.</p></div>
+          <div class="ow-frame"><p style="font-size: 16px; color: #132A3D; line-height: 1.55; margin: 0 0 12px 0;"><strong>3. Suppose you do not know it at all.</strong> Then you could not recognize it even if you found it. How would you know you had found virtue if you had no idea what you were looking for?</p></div>
+          <div class="ow-frame"><p style="font-size: 16px; color: #132A3D; line-height: 1.55; margin: 0 0 12px 0;"><strong>4. Either way, inquiry seems impossible.</strong> The puzzle is a strict either/or: you know the thing or you do not. That makes the Meno&rsquo;s project, and all philosophical inquiry, look self-defeating.</p></div>
+          <div class="ow-frame"><p style="font-size: 16px; color: #132A3D; line-height: 1.55; margin: 0 0 12px 0;"><strong>5. What would get you out?</strong> Something in between: knowing enough to recognize the thing, but not so much that no search is needed.</p></div>
           <div class="ow-nav" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px;"><button class="ow-back">&larr; Back</button><span class="ow-step-count"></span><button class="ow-next">Next &rarr;</button></div>
           <button class="widget-reset">Reset</button>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; WHAT MAKES IT GENUINELY HARD</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #C18F32; border: 1px solid #D2DFE6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C18F32; margin-bottom: 14px;">&#128218; PART 2 &middot; WHAT MAKES IT GENUINELY HARD</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Consider the problem in a familiar context. Suppose you have lost your keys. You can search for them because you know what keys look like, how heavy they are, what they feel like in your hand. Your knowledge of what you are looking for is what makes the search possible; you would not mistake a pen for your keys.</p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Now suppose you are searching for an understanding of what justice is. You have seen things you believed were just, a fair verdict, a kept promise, but you cannot say what makes the just things just. If someone produced what they claimed was the true account of justice, could you recognize it? Could you even know where to look? The keys example succeeds because you already know what you are looking for. The philosophical example fails for exactly that reason. In its sharpest form, Meno's Paradox says genuine philosophical inquiry is impossible: you cannot start from total ignorance and reason your way to knowledge, because you need to already know what knowledge looks like to recognize it when you reach it.</p>
+        <p style="font-size: 17px; color: #1E2E3C; line-height: 1.65; margin: 0 0 10px 0;">Consider the problem in a familiar context. Suppose you have lost your keys. You can search for them because you know what keys look like, how heavy they are, what they feel like in your hand. Your knowledge of what you are looking for is what makes the search possible; you would not mistake a pen for your keys.</p>
+        <p style="font-size: 17px; color: #1E2E3C; line-height: 1.65; margin: 0 0 10px 0;">Now suppose you are searching for an understanding of what justice is. You have seen things you believed were just, a fair verdict, a kept promise, but you cannot say what makes the just things just. If someone produced what they claimed was the true account of justice, could you recognize it? Could you even know where to look? The keys example succeeds because you already know what you are looking for. The philosophical example fails for exactly that reason. In its sharpest form, Meno's Paradox says genuine philosophical inquiry is impossible: you cannot start from total ignorance and reason your way to knowledge, because you need to already know what knowledge looks like to recognize it when you reach it.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; WHAT APORIA MEANS</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #C18F32; border: 1px solid #D2DFE6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C18F32; margin-bottom: 14px;">&#128218; PART 3 &middot; WHAT APORIA MEANS</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><em>Aporia</em> (&#7936;&pi;&omicron;&rho;&#943;&alpha;) is formed from <em>a-</em> (without) and <em>poros</em> (passage or road): literally, a place with no road through, an impasse. In philosophical usage it names a state of genuine puzzlement, not the false puzzlement of a student who hasn't studied, but the real puzzlement of a mind that has worked carefully and found the path forward blocked.</p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Aporia is distinct from mere ignorance. Someone simply ignorant of something does not know the answer and has no particular sense that this is a problem. Aporia arises after inquiry, after someone has tried several answers, found each wanting, and recognized that the question is genuinely harder than expected. Meno experiences this after his three definitions of virtue fail. He is no longer someone who thinks he knows; he is someone who has discovered he does not know something he thought he did. Socrates suggests this is progress.</p>
+        <p style="font-size: 17px; color: #1E2E3C; line-height: 1.65; margin: 0 0 10px 0;"><em>Aporia</em> (&#7936;&pi;&omicron;&rho;&#943;&alpha;) is formed from <em>a-</em> (without) and <em>poros</em> (passage or road): literally, a place with no road through, an impasse. In philosophical usage it names a state of genuine puzzlement, not the false puzzlement of a student who hasn't studied, but the real puzzlement of a mind that has worked carefully and found the path forward blocked.</p>
+        <p style="font-size: 17px; color: #1E2E3C; line-height: 1.65; margin: 0 0 10px 0;">Aporia is distinct from mere ignorance. Someone simply ignorant of something does not know the answer and has no particular sense that this is a problem. Aporia arises after inquiry, after someone has tried several answers, found each wanting, and recognized that the question is genuinely harder than expected. Meno experiences this after his three definitions of virtue fail. He is no longer someone who thinks he knows; he is someone who has discovered he does not know something he thought he did. Socrates suggests this is progress.</p>
 
         <div class="optima-widget ow-scale">
           <div class="widget-kicker">&#9889; PLACE IT &middot; IGNORANCE, APORIA, OR KNOWLEDGE?</div>
@@ -404,34 +408,35 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 4 &middot; WHY THE DISCOMFORT IS VALUABLE</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #C18F32; border: 1px solid #D2DFE6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C18F32; margin-bottom: 14px;">&#128218; PART 4 &middot; WHY THE DISCOMFORT IS VALUABLE</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Meno does not enjoy aporia. He compares it to being stung by a torpedo fish. From the perspective of conventional success, impressing listeners, winning arguments, this is a step backward: he has lost his confident belief that he knew what virtue was. Socrates thinks this is actually an improvement: &ldquo;I think that you are better off now than before,&rdquo; he says. &ldquo;Then you would not have tried to find out that of which you thought you knew, and now you are willing to admit that you do not know, and you will try to find out.&rdquo; <em>(Meno, 84c)</em></p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Someone who falsely believes they know something will not search for the truth; they assume they have already found it. Someone who knows they do not know is in a position to begin a genuine search. Aporia is not the end of inquiry. It is the precondition for it: what inquiry looks like once it has honestly cleared away the false certainties that were blocking the view.</p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">This reframes what looks, from one angle, like pure destruction in the Socratic method. Socrates does not produce definitions; he produces refutations, showing over and over that people's answers do not hold. But elenctic refutation is not destruction for its own sake. It is therapy, a clearing of the ground. A false belief needed to be removed before genuine inquiry could begin, and Socratic questioning removes it by showing, concretely, that the belief cannot be defended. Not everyone benefits from this: Euthyphro left rather than sit with the discomfort. What makes the difference, across several dialogues, is whether a person loves truth more than the appearance of knowing.</p>
+        <p style="font-size: 17px; color: #1E2E3C; line-height: 1.65; margin: 0 0 10px 0;">Meno does not enjoy aporia. He compares it to being stung by a torpedo fish. From the perspective of conventional success, impressing listeners, winning arguments, this is a step backward: he has lost his confident belief that he knew what virtue was. Socrates thinks this is actually an improvement: &ldquo;I think that you are better off now than before,&rdquo; he says. &ldquo;Then you would not have tried to find out that of which you thought you knew, and now you are willing to admit that you do not know, and you will try to find out.&rdquo; <em>(Meno, 84c)</em></p>
+        <p style="font-size: 17px; color: #1E2E3C; line-height: 1.65; margin: 0 0 10px 0;">Someone who falsely believes they know something will not search for the truth; they assume they have already found it. Someone who knows they do not know is in a position to begin a genuine search. Aporia is not the end of inquiry. It is the precondition for it: what inquiry looks like once it has honestly cleared away the false certainties that were blocking the view.</p>
+        <p style="font-size: 17px; color: #1E2E3C; line-height: 1.65; margin: 0 0 10px 0;">This reframes what looks, from one angle, like pure destruction in the Socratic method. Socrates does not produce definitions; he produces refutations, showing over and over that people's answers do not hold. But elenctic refutation is not destruction for its own sake. It is therapy, a clearing of the ground. A false belief needed to be removed before genuine inquiry could begin, and Socratic questioning removes it by showing, concretely, that the belief cannot be defended. Not everyone benefits from this: Euthyphro left rather than sit with the discomfort. What makes the difference, across several dialogues, is whether a person loves truth more than the appearance of knowing.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #132A3D; border: 1px solid #D2DFE6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C18F32; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
         <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
-            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #132A3D; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
             <div>
-                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Continue to Lesson 3c</strong></div>
-                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Socrates has an answer to Meno's Paradox waiting, and he does not just assert it. He demonstrates it, live, on one of Meno's slaves.</div>
+                <div style="font-size: 18px; color: #132A3D; margin-bottom: 4px;"><strong>Continue to Lesson 3c</strong></div>
+                <div style="font-size: 16px; color: #1E2E3C; line-height: 1.55;">Socrates has an answer to Meno's Paradox waiting, and he does not just assert it. He demonstrates it, live, on one of Meno's slaves.</div>
             </div>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; HOLD ONTO THIS</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">A dead end honestly reached is not the same as a dead end you invented to avoid the work. Aporia is what the second kind of dead end never produces: real puzzlement is the reward for having actually tried.</p>
+    <div style="background: #FFFFFF; border-top: 3px solid #C18F32; border: 1px solid #D2DFE6; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C18F32; margin-bottom: 12px;">&#128170; HOLD ONTO THIS</div>
+        <p style="font-size: 18px; color: #1E2E3C; line-height: 1.65; margin: 0;">A dead end honestly reached is not the same as a dead end you invented to avoid the work. Aporia is what the second kind of dead end never produces: real puzzlement is the reward for having actually tried.</p>
     </div>
 
 </div>
 
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; PHILOSOPHY HONORS &middot; Quarter 1 &middot; Student Lesson Page</div>
+<div class="th-band th-foot"></div>
+<div style="background: #132A3D; border-top: 3px solid #76C3C7; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #76C3C7;">Optima Academy Online</span> &middot; PHILOSOPHY HONORS &middot; Quarter 1 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 3b &middot; The Paradox of Inquiry, and Aporia</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
