@@ -5,26 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Philosophy Honors &mdash; Lesson 10a</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6F6F8; }
     .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #F1EEF5 0%, #F8F6FA 100%); border: 1px solid #D4CEDC; border-left: 5px solid #76549D; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #573E71; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #211C34; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D8D6E2; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #211C34; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D8D6E2; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #211C34; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6F6F8; border-color: #9680BD; }
+    .widget-options button.selected { background: #211C34; color: #FFFFFF; border-color: #211C34; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #B28C41; padding: 10px 14px; font-size: 15px; color: #282436; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B28C41; color: #B28C41; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FAF2E6; }
+    /* ---- Optima themed skin: Twilight (ornament band) ---- */
+    .th-band { height: 18px; background-color: #FFFFFF; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='16' viewBox='0 0 34 16'%3E%3Cpath d='M14 2A6.2 6.2 0 0 0 14 14A9 9 0 0 1 14 2Z' fill='%236A4C93'/%3E%3Ccircle cx='22' cy='5' r='1.5' fill='%23C9A86A'/%3E%3Ccircle cx='28' cy='10' r='2' fill='%23C9A86A'/%3E%3Ccircle cx='31' cy='4' r='1' fill='%236A4C93'/%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: center; border-bottom: 1px solid #E3E7EE; }
+    .th-band.th-foot { border-bottom: 0; border-top: 1px solid #E3E7EE; }
 </style>
 </head>
 <body>
@@ -59,20 +62,20 @@
 -->
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #F1EEF5 0%, #F8F6FA 100%); border: 1px solid #D4CEDC; border-left: 5px solid #76549D; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #573E71; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
-    #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
-    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-play { background: #211C34; color: #FFFFFF; border: 1.5px solid #211C34; }
+    #ora-play:hover:enabled { background: #332D4C; }
+    #ora-play:disabled { background: #D8D6E2; border-color: #D8D6E2; color: #7B778D; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #211C34; border: 1.5px solid #D8D6E2; }
+    #ora-stop:hover:enabled { background: #F6F6F8; border-color: #9680BD; }
+    #ora-stop:disabled { color: #999; border-color: #E9E8EE; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #7B778D; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #211C34; border: 1.5px solid #D8D6E2; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FAF2E6 !important; box-shadow: inset 4px 0 0 #B28C41; border-radius: 4px; transition: background 0.2s; }
 </style>
     <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
@@ -258,83 +261,84 @@
 </div>
 <!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
 
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+<div style="background: #211C34; border-bottom: 5px solid #9680BD; padding: 22px 34px;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
         <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
         <div>
             <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+            <div style="font-size: 12px; color: #9680BD;">An Education Experience Company</div>
         </div>
     </div>
     <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">PHILOSOPHY HONORS</div>
 </div>
+<div class="th-band"></div>
 
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 3</div>
+<div style="background: #FFFFFF; border-bottom: 2px solid #D8D6E2; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D8D6E2;">
+        <div style="font-size: 11px; color: #7B778D; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #211C34;">Q2 &middot; Module 3</div>
         <div style="font-size: 12px; color: #666;">The Soul and the Self</div>
     </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 10a</div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D8D6E2;">
+        <div style="font-size: 11px; color: #7B778D; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #211C34;">Lesson 10a</div>
     </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">The Mind-Body Problem</div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D8D6E2;">
+        <div style="font-size: 11px; color: #7B778D; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #211C34; font-style: italic;">The Mind-Body Problem</div>
     </div>
     <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">The Soul and the Self</div>
+        <div style="font-size: 11px; color: #7B778D; margin-bottom: 4px;">Module Theme</div>
+        <div style="font-size: 16px; color: #211C34;">The Soul and the Self</div>
     </div>
 </div>
 
 <div style="padding: 24px 34px;">
 
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 10a</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">The Mind-Body Problem</div>
+    <div style="background: #F2F1F5; border-left: 5px solid #211C34; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #211C34; margin-bottom: 6px;">Lesson 10a</div>
+        <div style="font-size: 22px; color: #211C34; margin-bottom: 4px;">The Mind-Body Problem</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Light hits your retina. Neurons fire. Where does the felt experience of reading come from?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">The <strong>mind-body problem</strong>, explaining the relationship between the physical processes of the brain and the subjective experience of a conscious mind, is one of the oldest and hardest problems in philosophy. This week's reading, Descartes' <em>Meditations on First Philosophy</em>, Meditation VI, gives one of the most influential answers ever offered, roughly two thousand years after Plato's own answer in the <em>Phaedo</em>.</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #B28C41; border: 1px solid #D8D6E2; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B28C41; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #211C34; font-style: italic; margin-bottom: 10px;">Light hits your retina. Neurons fire. Where does the felt experience of reading come from?</div>
+        <div style="font-size: 18px; color: #282436; line-height: 1.65;">The <strong>mind-body problem</strong>, explaining the relationship between the physical processes of the brain and the subjective experience of a conscious mind, is one of the oldest and hardest problems in philosophy. This week's reading, Descartes' <em>Meditations on First Philosophy</em>, Meditation VI, gives one of the most influential answers ever offered, roughly two thousand years after Plato's own answer in the <em>Phaedo</em>.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFFFF; border: 1px solid #D8D6E2; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B28C41; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> state Descartes's method of doubt and what survives it.</div>
-        </div>
-        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain the <em>cogito</em> and why it establishes the self as a thinking thing, not a body.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B28C41; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #282436; line-height: 1.65;"><strong>I will be able to</strong> state Descartes's method of doubt and what survives it.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> compare Descartes's route to dualism with Plato's route in the <em>Phaedo</em>.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B28C41; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #282436; line-height: 1.65;"><strong>I will be able to</strong> explain the <em>cogito</em> and why it establishes the self as a thinking thing, not a body.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B28C41; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #282436; line-height: 1.65;"><strong>I will be able to</strong> compare Descartes's route to dualism with Plato's route in the <em>Phaedo</em>.</div>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED FOR THIS LESSON</div>
-        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Ren&eacute; Descartes, <em>Meditations on First Philosophy</em>, Meditation VI, assigned excerpt: &ldquo;The Real Distinction&rdquo;</div>
+    <div style="background: #FFFFFF; border: 1px solid #D8D6E2; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B28C41; margin-bottom: 14px;">&#128203; WHAT YOU NEED FOR THIS LESSON</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D8D6E2; padding-left: 14px;"><span style="color: #B28C41; font-size: 18px; flex-shrink: 0;">&#9654;</span>
+            <div style="font-size: 18px; color: #282436; line-height: 1.6;">Ren&eacute; Descartes, <em>Meditations on First Philosophy</em>, Meditation VI, assigned excerpt: &ldquo;The Real Distinction&rdquo;</div>
         </div>
     </div>
 
-    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 12px;">&#128214; PRIMARY SOURCE</div>
-        <div style="font-size: 18px; color: #0E1C42; line-height: 1.65; margin-bottom: 14px;">Read <em>The Real Distinction</em> before you continue.</div>
-        <iframe src="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_11_Reading_1_The_Real_Distinction.pdf" width="100%" height="500" style="border: 1px solid #D0D9E8; border-radius: 6px; display: block;" loading="lazy"></iframe>
-        <div style="margin-top: 10px; font-size: 14px; color: #666;">If the reading does not load, <a href="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_11_Reading_1_The_Real_Distinction.pdf" target="_blank" style="color: #1B6A94;">open it in a new tab</a>.</div>
+    <div style="background: #F1EEF5; border-left: 5px solid #76549D; border-top: 3px solid #9680BD; border-radius: 6px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #573E71; margin-bottom: 12px;">&#128214; PRIMARY SOURCE</div>
+        <div style="font-size: 18px; color: #211C34; line-height: 1.65; margin-bottom: 14px;">Read <em>The Real Distinction</em> before you continue.</div>
+        <iframe src="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_11_Reading_1_The_Real_Distinction.pdf" width="100%" height="500" style="border: 1px solid #D8D6E2; border-radius: 6px; display: block;" loading="lazy"></iframe>
+        <div style="margin-top: 10px; font-size: 14px; color: #666;">If the reading does not load, <a href="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_11_Reading_1_The_Real_Distinction.pdf" target="_blank" style="color: #573E71;">open it in a new tab</a>.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; WHO IS DESCARTES?</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #B28C41; border: 1px solid #D8D6E2; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B28C41; margin-bottom: 14px;">&#128218; PART 1 &middot; WHO IS DESCARTES?</div>
 
         <div class="optima-widget ow-reflect">
           <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
@@ -347,14 +351,14 @@
           <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Ren&eacute; Descartes (1596-1650) is often called the father of modern philosophy, for setting philosophy on a new trajectory away from inherited authority and toward individual reason as the foundation of knowledge. He lived at the beginning of the Scientific Revolution, as Galileo's proof that the earth moves around the sun overturned centuries of Church teaching and Aristotelian science. Descartes wanted to build something new: a philosophy as certain as mathematics, built from the ground up on foundations that could not be doubted. His method was radical: doubt everything that could possibly be doubted, and see what survives.</p>
+        <p style="font-size: 17px; color: #282436; line-height: 1.65; margin: 0 0 10px 0;">Ren&eacute; Descartes (1596-1650) is often called the father of modern philosophy, for setting philosophy on a new trajectory away from inherited authority and toward individual reason as the foundation of knowledge. He lived at the beginning of the Scientific Revolution, as Galileo's proof that the earth moves around the sun overturned centuries of Church teaching and Aristotelian science. Descartes wanted to build something new: a philosophy as certain as mathematics, built from the ground up on foundations that could not be doubted. His method was radical: doubt everything that could possibly be doubted, and see what survives.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE METHOD OF DOUBT</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #B28C41; border: 1px solid #D8D6E2; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B28C41; margin-bottom: 14px;">&#128218; PART 2 &middot; THE METHOD OF DOUBT</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Can he doubt the external world exists? Yes, he might be dreaming. Can he doubt his body exists? Yes, a disembodied mind could have all the same experiences. Can he doubt the truths of mathematics? With effort, even two plus two might be the implant of a deceiving demon. But there is one thing he cannot doubt: that he is doubting. Doubt is a kind of thought. If he is thinking, he must exist. This is the famous <em>cogito</em>: "I think, therefore I am." <em>(Meditations, II)</em></p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Notice what this establishes: Descartes exists as a <strong>thinking thing</strong>, a mind, not as a body. His first certain knowledge of himself is as a mind, not a body. The question then becomes: what is the relationship between this thinking thing and the physical body he seems to inhabit?</p>
+        <p style="font-size: 17px; color: #282436; line-height: 1.65; margin: 0 0 10px 0;">Can he doubt the external world exists? Yes, he might be dreaming. Can he doubt his body exists? Yes, a disembodied mind could have all the same experiences. Can he doubt the truths of mathematics? With effort, even two plus two might be the implant of a deceiving demon. But there is one thing he cannot doubt: that he is doubting. Doubt is a kind of thought. If he is thinking, he must exist. This is the famous <em>cogito</em>: "I think, therefore I am." <em>(Meditations, II)</em></p>
+        <p style="font-size: 17px; color: #282436; line-height: 1.65; margin: 0 0 10px 0;">Notice what this establishes: Descartes exists as a <strong>thinking thing</strong>, a mind, not as a body. His first certain knowledge of himself is as a mind, not a body. The question then becomes: what is the relationship between this thinking thing and the physical body he seems to inhabit?</p>
 
         <div class="optima-widget ow-select">
           <div class="widget-kicker">&#9889; TRY IT &middot; SURVIVES THE DOUBT, OR NOT?</div>
@@ -380,33 +384,34 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; A NEW VERSION OF AN OLD QUESTION</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #B28C41; border: 1px solid #D8D6E2; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B28C41; margin-bottom: 14px;">&#128218; PART 3 &middot; A NEW VERSION OF AN OLD QUESTION</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">If this sounds familiar, it should. In the <em>Phaedo</em>, Plato argued the soul is entirely different from the body, immaterial, unchanging, related to the eternal Forms rather than to the flux of the physical world. Descartes arrives at a similar destination by a very different road. Plato's route was metaphysical: the soul belongs to the realm of Forms. Descartes's route is epistemological: he knows he is a mind before he knows he has a body, so mind and body must be distinct things. Both end up with a picture of the human being as a composite of two radically different kinds of thing, called <strong>dualism</strong>.</p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">But here is the problem this picture creates. If mind and body are two completely different kinds of substance, how do they interact? How does a thought cause your hand to move? This is the <strong>interaction problem</strong>, the heart of the mind-body problem, and Lesson 10b examines Descartes's own attempted answer, and why it has never fully satisfied philosophers.</p>
+        <p style="font-size: 17px; color: #282436; line-height: 1.65; margin: 0 0 10px 0;">If this sounds familiar, it should. In the <em>Phaedo</em>, Plato argued the soul is entirely different from the body, immaterial, unchanging, related to the eternal Forms rather than to the flux of the physical world. Descartes arrives at a similar destination by a very different road. Plato's route was metaphysical: the soul belongs to the realm of Forms. Descartes's route is epistemological: he knows he is a mind before he knows he has a body, so mind and body must be distinct things. Both end up with a picture of the human being as a composite of two radically different kinds of thing, called <strong>dualism</strong>.</p>
+        <p style="font-size: 17px; color: #282436; line-height: 1.65; margin: 0 0 10px 0;">But here is the problem this picture creates. If mind and body are two completely different kinds of substance, how do they interact? How does a thought cause your hand to move? This is the <strong>interaction problem</strong>, the heart of the mind-body problem, and Lesson 10b examines Descartes's own attempted answer, and why it has never fully satisfied philosophers.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #211C34; border: 1px solid #D8D6E2; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B28C41; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
         <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
-            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #211C34; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
             <div>
-                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Continue to Lesson 10b</strong></div>
-                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Substance dualism, the argument for it, and the interaction problem it creates.</div>
+                <div style="font-size: 18px; color: #211C34; margin-bottom: 4px;"><strong>Continue to Lesson 10b</strong></div>
+                <div style="font-size: 16px; color: #282436; line-height: 1.55;">Substance dualism, the argument for it, and the interaction problem it creates.</div>
             </div>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; HOLD ONTO THIS</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Plato and Descartes reach the same destination, mind and body as genuinely distinct, by completely different roads. Keep track of which route you find more persuasive as you move forward.</p>
+    <div style="background: #FFFFFF; border-top: 3px solid #B28C41; border: 1px solid #D8D6E2; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B28C41; margin-bottom: 12px;">&#128170; HOLD ONTO THIS</div>
+        <p style="font-size: 18px; color: #282436; line-height: 1.65; margin: 0;">Plato and Descartes reach the same destination, mind and body as genuinely distinct, by completely different roads. Keep track of which route you find more persuasive as you move forward.</p>
     </div>
 
 </div>
 
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; PHILOSOPHY HONORS &middot; Quarter 2 &middot; Student Lesson Page</div>
+<div class="th-band th-foot"></div>
+<div style="background: #211C34; border-top: 3px solid #9680BD; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #9680BD;">Optima Academy Online</span> &middot; PHILOSOPHY HONORS &middot; Quarter 2 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 10a &middot; The Mind-Body Problem</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
