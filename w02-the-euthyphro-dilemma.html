@@ -25,7 +25,7 @@
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
     .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
     .widget-reset:hover { background: #FDF3E3; }
-</style>
+ (before </style>
 </head>
 <body>
 <div class="canvas-frame">
@@ -399,6 +399,25 @@
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><strong>The Third Option: God's Nature as the Standard.</strong> The most influential response, developed by Augustine and Aquinas, is that the dilemma presents a false choice. Goodness is neither independent of God nor arbitrarily decreed by God, because goodness just is God's own nature. God does not consult an external standard, nor invent goodness by fiat. He simply <em>is</em> good, essentially and necessarily. This is the possibility Part 1 gestured toward: it denies that God and goodness are two separate things needing to be ranked. The question &ldquo;is it good because God loves it, or does God love it because it is good?&rdquo; dissolves, because there are not two separate things being compared. This preserves both divine sovereignty and the non-arbitrariness of goodness. Whether it fully succeeds is debated; some argue it only relocates the dilemma rather than dissolving it. But it is a serious, historically important answer.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><strong>Accepting Horn One.</strong> Some philosophers, possibly including Plato himself, accept the first horn without embarrassment. The Form of the Good, in Plato's <em>Republic</em>, is the highest object of philosophical knowledge, standing above even the gods; for Plato this is not a weakness but the whole point.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><strong>Accepting Horn Two, with Qualifications.</strong> Other thinkers accept the second horn while limiting its troubling implications: if God is essentially rational and loving, his commands will reflect those attributes reliably, so cruelty is never actually commanded, not because an external standard forbids it, but because commanding cruelty would contradict what God is. This response is close to the third option and faces similar questions about whether it truly escapes the dilemma.</p>
+            <div class="optima-widget ow-sort" data-done="All six sorted. Each response answers the dilemma differently, and the lesson notes that none of them is free of debate.">
+          <div class="widget-kicker">&#9889; TRY IT &middot; WHICH RESPONSE IS THIS?</div>
+          <div class="widget-question">Tap an item, then tap the response it belongs to.</div>
+          <div class="ow-pool">
+            <button class="ow-chip" data-i="0" data-bin="2" data-why="Right. This response accepts Horn Two, but argues God's commands reliably reflect what God is, so cruelty is never commanded." data-hint="Which response accepts Horn Two but limits its troubling implications?">Commanding cruelty would contradict what God is</button>
+            <button class="ow-chip" data-i="1" data-bin="0" data-why="Right. This is the heart of the third option: goodness just is God's own nature." data-hint="Which response says goodness and God are not two separate things?">Goodness just is God's own nature</button>
+            <button class="ow-chip" data-i="2" data-bin="1" data-why="Right. In the Republic, the Form of the Good stands above even the gods." data-hint="Think of Plato's Form of the Good in the Republic.">The Form of the Good stands above even the gods</button>
+            <button class="ow-chip" data-i="3" data-bin="2" data-why="Right. If God is essentially rational and loving, his commands will reflect those attributes." data-hint="Which response says God's commands reliably reflect his rational and loving nature?">God's commands reflect his rational and loving nature</button>
+            <button class="ow-chip" data-i="4" data-bin="0" data-why="Right. If God and goodness are not two things to be ranked, the question of which comes first dissolves." data-hint="Which response denies that God and goodness need to be ranked at all?">The question of which comes first dissolves, because there are not two separate things</button>
+            <button class="ow-chip" data-i="5" data-bin="1" data-why="Right. For Plato, a standard above the gods is not a weakness. It is the whole point." data-hint="Which response accepts Horn One without embarrassment?">Accepts that goodness is independent of God, and sees no weakness in that</button>
+          </div>
+          <div class="ow-bins">
+            <div class="ow-bin" data-bin="0"><button class="ow-bin-btn">The third option: God's nature is the standard</button><ul class="ow-bin-items"></ul></div>
+            <div class="ow-bin" data-bin="1"><button class="ow-bin-btn">Accept Horn One</button><ul class="ow-bin-items"></ul></div>
+            <div class="ow-bin" data-bin="2"><button class="ow-bin-btn">Accept Horn Two, with qualifications</button><ul class="ow-bin-items"></ul></div>
+          </div>
+          <div class="widget-feedback"></div>
+          <button class="widget-reset">Reset</button>
+        </div>
     </div>
 
     <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -476,6 +495,99 @@
       return;
     }
   });
+})();
+</script>
+
+<script>
+/* Optima lesson widgets: sort, order, reveal, step (copied from the history-course engine, variant 1). Added beside the reflect/select script above. */
+(function () {
+  'use strict';
+  function $all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function showFb(w, text, kind) {
+    var fb = w.querySelector('.widget-feedback');
+    if (!fb) return;
+    fb.textContent = text;
+    fb.className = 'widget-feedback show' + (kind ? ' ' + kind : '');
+  }
+  function stepTo(w, n) {
+    var frames = $all(w, '.ow-frame');
+    n = Math.max(0, Math.min(frames.length - 1, n));
+    frames.forEach(function (f, i) { f.classList.toggle('on', i === n); });
+    w.setAttribute('data-frame', String(n));
+    var c = w.querySelector('.ow-step-count');
+    if (c) c.textContent = 'Step ' + (n + 1) + ' of ' + frames.length;
+    var back = w.querySelector('.ow-back'), next = w.querySelector('.ow-next');
+    if (back) back.disabled = n === 0;
+    if (next) next.disabled = n === frames.length - 1;
+  }
+  function resetExtra(w) {
+    $all(w, 'details').forEach(function (d) { d.removeAttribute('open'); });
+    var line = w.querySelector('.ow-line');
+    if (line) { line.innerHTML = ''; w.setAttribute('data-next', '0'); }
+    var pool = w.querySelector('.ow-pool');
+    if (pool) {
+      $all(w, '.ow-chip').sort(function (a, b) { return a.getAttribute('data-i') - b.getAttribute('data-i'); })
+        .forEach(function (c) { c.classList.remove('placed', 'selected'); pool.appendChild(c); });
+    }
+    $all(w, '.ow-bin-items').forEach(function (u) { u.innerHTML = ''; });
+    if ($all(w, '.ow-frame').length) stepTo(w, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var reset = t.closest('.widget-reset');
+    if (reset) { resetExtra(reset.closest('.optima-widget')); return; }
+    var w = t.closest('.optima-widget');
+    if (!w) return;
+
+    var chip = t.closest('.ow-order .ow-chip');
+    if (chip) {
+      var next = parseInt(w.getAttribute('data-next') || '0', 10);
+      var total = $all(w, '.ow-chip').length;
+      if (parseInt(chip.getAttribute('data-pos'), 10) === next) {
+        chip.classList.add('placed');
+        var li = document.createElement('li');
+        li.textContent = chip.textContent;
+        w.querySelector('.ow-line').appendChild(li);
+        w.setAttribute('data-next', String(next + 1));
+        if (next + 1 === total) showFb(w, w.getAttribute('data-done') || 'That is the whole sequence.', 'correct');
+        else showFb(w, 'Yes. What came next?', 'correct');
+      } else {
+        showFb(w, w.getAttribute('data-nudge') || 'Not the next one. Think about what had to come first.', 'incorrect');
+      }
+      return;
+    }
+
+    var sortChip = t.closest('.ow-sort .ow-chip');
+    if (sortChip) {
+      var was = sortChip.classList.contains('selected');
+      $all(w, '.ow-chip').forEach(function (c) { c.classList.remove('selected'); });
+      if (!was) sortChip.classList.add('selected');
+      return;
+    }
+    var binBtn = t.closest('.ow-sort .ow-bin-btn');
+    if (binBtn) {
+      var sel = w.querySelector('.ow-chip.selected');
+      if (!sel) { showFb(w, 'Tap one of the items first, then tap the group where it belongs.', ''); return; }
+      var bin = binBtn.closest('.ow-bin');
+      if (sel.getAttribute('data-bin') === bin.getAttribute('data-bin')) {
+        sel.classList.remove('selected');
+        sel.classList.add('placed');
+        var item = document.createElement('li');
+        item.textContent = sel.textContent;
+        bin.querySelector('.ow-bin-items').appendChild(item);
+        var left = $all(w, '.ow-chip:not(.placed)').length;
+        showFb(w, (sel.getAttribute('data-why') || 'Right.') + (left ? '' : ' ' + (w.getAttribute('data-done') || 'All sorted.')), 'correct');
+      } else {
+        showFb(w, sel.getAttribute('data-hint') || 'Not that group. Look again at what the lesson says.', 'incorrect');
+      }
+      return;
+    }
+
+    if (t.closest('.ow-back')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) - 1); return; }
+    if (t.closest('.ow-next')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) + 1); return; }
+  });
+  function initAll() { $all(document, '.ow-step').forEach(function (w) { stepTo(w, 0); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll); else initAll();
 })();
 </script>
 
