@@ -5,48 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Philosophy Honors &mdash; Lesson 5b</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F5F6F9; }
     .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #F8EBEB 0%, #FBF6F5 100%); border: 1px solid #E0CACA; border-left: 5px solid #B2443F; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #7F3530; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #182138; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D4DBE4; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #182138; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D4DBE4; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #182138; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F5F6F9; border-color: #CF6E74; }
+    .widget-options button.selected { background: #182138; color: #FFFFFF; border-color: #182138; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #B88E3B; padding: 10px 14px; font-size: 15px; color: #212739; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
+    .widget-reset { background: transparent; border: 1px solid #B88E3B; color: #B88E3B; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FAF3E6; }
     /* ---- Optima lesson widgets: sort, order, reveal, step (history-course engines, variant 1) ---- */
-    .ow-chip, .ow-bin-btn, .ow-nav button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; line-height: 1.4; }
-    .ow-chip:hover, .ow-bin-btn:hover, .ow-nav button:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
-    .ow-chip.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .ow-chip, .ow-bin-btn, .ow-nav button { background: #FFFFFF; border: 1.5px solid #D4DBE4; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #182138; cursor: pointer; transition: all 0.15s; font-family: inherit; line-height: 1.4; }
+    .ow-chip:hover, .ow-bin-btn:hover, .ow-nav button:hover:enabled { background: #F5F6F9; border-color: #CF6E74; }
+    .ow-chip.selected { background: #182138; color: #FFFFFF; border-color: #182138; }
     .widget-feedback.correct { background: #D8F0DD; border-left-color: #2A9D5C; color: #1A6B3D; }
     .widget-feedback.incorrect { background: #FDECEC; border-left-color: #C0392B; color: #8A1F16; }
-    .ow-reveal { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 8px; }
-    .ow-reveal summary { cursor: pointer; font-size: 15px; color: #0E1C42; line-height: 1.5; }
-    .ow-reveal-body { margin-top: 10px; padding: 10px 14px; border-left: 3px solid #C7922C; background: #FDF9F0; font-size: 15px; color: #1a2340; line-height: 1.55; border-radius: 4px; }
+    .ow-reveal { background: #FFFFFF; border: 1px solid #D4DBE4; border-radius: 6px; padding: 12px 14px; margin-bottom: 8px; }
+    .ow-reveal summary { cursor: pointer; font-size: 15px; color: #182138; line-height: 1.5; }
+    .ow-reveal-body { margin-top: 10px; padding: 10px 14px; border-left: 3px solid #B88E3B; background: #FCF9F1; font-size: 15px; color: #212739; line-height: 1.55; border-radius: 4px; }
     .ow-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .ow-chip.placed { display: none; }
-    .ow-line { margin: 0 0 10px 0; padding: 0 0 0 24px; font-size: 15px; color: #0E1C42; line-height: 1.55; }
+    .ow-line { margin: 0 0 10px 0; padding: 0 0 0 24px; font-size: 15px; color: #182138; line-height: 1.55; }
     .ow-line li { margin-bottom: 4px; }
     .ow-line:empty { display: none; }
     .ow-bins { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
-    .ow-bin { flex: 1; min-width: 180px; background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 10px 12px; }
-    .ow-bin-btn { width: 100%; font-weight: 600; background: #F4F6FA; }
+    .ow-bin { flex: 1; min-width: 180px; background: #FFFFFF; border: 1px solid #D4DBE4; border-radius: 6px; padding: 10px 12px; }
+    .ow-bin-btn { width: 100%; font-weight: 600; background: #F5F6F9; }
     .ow-bin-items { list-style: none; margin: 8px 0 0 0; padding: 0; font-size: 14px; color: #1A6B3D; line-height: 1.45; }
     .ow-bin-items li { background: #D8F0DD; border-left: 3px solid #2A9D5C; border-radius: 4px; padding: 5px 9px; margin-bottom: 5px; }
     .ow-frame { display: none; }
     .ow-frame.on { display: block; }
-    .ow-step-count { font-size: 13px; color: #6b7a99; }
+    .ow-step-count { font-size: 13px; color: #747E90; }
+    /* ---- Optima themed skin: Scholar's Study (ornament band) ---- */
+    .th-band { height: 18px; background-color: #FFFFFF; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='14' viewBox='0 0 30 14'%3E%3Cpath d='M0 7H10M20 7H30' stroke='%238B2E2E' stroke-width='1.2'/%3E%3Cpath d='M0 4H8M22 4H30M0 10H8M22 10H30' stroke='%238B2E2E' stroke-width='.6'/%3E%3Cpath d='M15 1.5L19.5 7L15 12.5L10.5 7Z' fill='%23B58B3A'/%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: center; border-bottom: 1px solid #E3E7EE; }
+    .th-band.th-foot { border-bottom: 0; border-top: 1px solid #E3E7EE; }
 </style>
 </head>
 <body>
@@ -81,20 +84,20 @@
 -->
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #F8EBEB 0%, #FBF6F5 100%); border: 1px solid #E0CACA; border-left: 5px solid #B2443F; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #7F3530; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
-    #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
-    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-play { background: #182138; color: #FFFFFF; border: 1.5px solid #182138; }
+    #ora-play:hover:enabled { background: #273452; }
+    #ora-play:disabled { background: #D4DBE4; border-color: #D4DBE4; color: #747E90; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #182138; border: 1.5px solid #D4DBE4; }
+    #ora-stop:hover:enabled { background: #F5F6F9; border-color: #CF6E74; }
+    #ora-stop:disabled { color: #999; border-color: #E7EAEF; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #747E90; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #182138; border: 1.5px solid #D4DBE4; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FAF3E6 !important; box-shadow: inset 4px 0 0 #B88E3B; border-radius: 4px; transition: background 0.2s; }
 </style>
     <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
@@ -280,83 +283,84 @@
 </div>
 <!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
 
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+<div style="background: #182138; border-bottom: 5px solid #CF6E74; padding: 22px 34px;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
         <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
         <div>
             <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+            <div style="font-size: 12px; color: #CF6E74;">An Education Experience Company</div>
         </div>
     </div>
     <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">PHILOSOPHY HONORS</div>
 </div>
+<div class="th-band"></div>
 
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q1 &middot; Module 2</div>
+<div style="background: #FFFFFF; border-bottom: 2px solid #D4DBE4; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D4DBE4;">
+        <div style="font-size: 11px; color: #747E90; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #182138;">Q1 &middot; Module 2</div>
         <div style="font-size: 12px; color: #666;">God</div>
     </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 5b</div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D4DBE4;">
+        <div style="font-size: 11px; color: #747E90; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #182138;">Lesson 5b</div>
     </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Aquinas and the Five Ways</div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D4DBE4;">
+        <div style="font-size: 11px; color: #747E90; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #182138; font-style: italic;">Aquinas and the Five Ways</div>
     </div>
     <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">God</div>
+        <div style="font-size: 11px; color: #747E90; margin-bottom: 4px;">Module Theme</div>
+        <div style="font-size: 16px; color: #182138;">God</div>
     </div>
 </div>
 
 <div style="padding: 24px 34px;">
 
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 5b</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Aquinas and the Five Ways</div>
+    <div style="background: #F0F2F6; border-left: 5px solid #182138; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #182138; margin-bottom: 6px;">Lesson 5b</div>
+        <div style="font-size: 22px; color: #182138; margin-bottom: 4px;">Aquinas and the Five Ways</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">Five different roads. One claimed destination.</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Thomas Aquinas died in 1274 at forty-nine, having produced more systematic philosophical theology than most scholars produce in twice the years. The section you are reading, Question 2, Article 3 of the <em>Summa Theologica</em>, contains his five arguments for God's existence, known as the <strong>Five Ways</strong> (<em>quinque viae</em>). They are among the most analyzed and contested arguments in Western philosophy, and this lesson walks through each of them carefully.</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #B88E3B; border: 1px solid #D4DBE4; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B88E3B; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #182138; font-style: italic; margin-bottom: 10px;">Five different roads. One claimed destination.</div>
+        <div style="font-size: 18px; color: #212739; line-height: 1.65;">Thomas Aquinas died in 1274 at forty-nine, having produced more systematic philosophical theology than most scholars produce in twice the years. The section you are reading, Question 2, Article 3 of the <em>Summa Theologica</em>, contains his five arguments for God's existence, known as the <strong>Five Ways</strong> (<em>quinque viae</em>). They are among the most analyzed and contested arguments in Western philosophy, and this lesson walks through each of them carefully.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFFFF; border: 1px solid #D4DBE4; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B88E3B; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> reconstruct each of the Five Ways from its starting point to its conclusion.</div>
-        </div>
-        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain Aquinas's scholastic method: objections, <em>sed contra</em>, corpus, replies.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B88E3B; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #212739; line-height: 1.65;"><strong>I will be able to</strong> reconstruct each of the Five Ways from its starting point to its conclusion.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> state precisely what the Five Ways do and do not establish about God's nature.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B88E3B; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #212739; line-height: 1.65;"><strong>I will be able to</strong> explain Aquinas's scholastic method: objections, <em>sed contra</em>, corpus, replies.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #B88E3B; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #212739; line-height: 1.65;"><strong>I will be able to</strong> state precisely what the Five Ways do and do not establish about God's nature.</div>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED FOR THIS LESSON</div>
-        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Aquinas, <em>Summa Theologica</em> I, q.2, a.3 (Freddoso translation), assigned excerpt: &ldquo;Aquinas, Article 3&rdquo;</div>
+    <div style="background: #FFFFFF; border: 1px solid #D4DBE4; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B88E3B; margin-bottom: 14px;">&#128203; WHAT YOU NEED FOR THIS LESSON</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D4DBE4; padding-left: 14px;"><span style="color: #B88E3B; font-size: 18px; flex-shrink: 0;">&#9654;</span>
+            <div style="font-size: 18px; color: #212739; line-height: 1.6;">Aquinas, <em>Summa Theologica</em> I, q.2, a.3 (Freddoso translation), assigned excerpt: &ldquo;Aquinas, Article 3&rdquo;</div>
         </div>
     </div>
 
-    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 12px;">&#128214; PRIMARY SOURCE</div>
-        <div style="font-size: 18px; color: #0E1C42; line-height: 1.65; margin-bottom: 14px;">Read <em>Aquinas, Summa Theologica I, Q.2, Art. 3</em> before you continue.</div>
-        <iframe src="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_05_Reading_1_Aquinas_Article_3.pdf" width="100%" height="500" style="border: 1px solid #D0D9E8; border-radius: 6px; display: block;" loading="lazy"></iframe>
-        <div style="margin-top: 10px; font-size: 14px; color: #666;">If the reading does not load, <a href="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_05_Reading_1_Aquinas_Article_3.pdf" target="_blank" style="color: #1B6A94;">open it in a new tab</a>.</div>
+    <div style="background: #F8EBEB; border-left: 5px solid #B2443F; border-top: 3px solid #CF6E74; border-radius: 6px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #7F3530; margin-bottom: 12px;">&#128214; PRIMARY SOURCE</div>
+        <div style="font-size: 18px; color: #182138; line-height: 1.65; margin-bottom: 14px;">Read <em>Aquinas, Summa Theologica I, Q.2, Art. 3</em> before you continue.</div>
+        <iframe src="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_05_Reading_1_Aquinas_Article_3.pdf" width="100%" height="500" style="border: 1px solid #D4DBE4; border-radius: 6px; display: block;" loading="lazy"></iframe>
+        <div style="margin-top: 10px; font-size: 14px; color: #666;">If the reading does not load, <a href="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_05_Reading_1_Aquinas_Article_3.pdf" target="_blank" style="color: #7F3530;">open it in a new tab</a>.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; HOW TO READ THE SUMMA</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #B88E3B; border: 1px solid #D4DBE4; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B88E3B; margin-bottom: 14px;">&#128218; PART 1 &middot; HOW TO READ THE SUMMA</div>
 
         <div class="optima-widget ow-reflect">
           <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
@@ -370,17 +374,17 @@
           <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Each Article in the <em>Summa</em> takes the form of a debate. It begins with the <strong>Objections</strong>, the strongest arguments against the position Aquinas will defend. Then the <strong>Sed contra</strong>, a brief statement of the opposing view. Then the <strong>Corpus</strong>, where Aquinas gives his own argument. Finally, <strong>Replies to Objections</strong>, addressing each objection stated at the beginning. When you read Article 3, notice that Aquinas opens by presenting arguments that God does not exist, including the argument from evil and the argument from natural explanation. He takes these seriously and answers them at the end. This structure is one of the things that makes Aquinas worth reading as a philosopher, not merely as a theologian.</p>
+        <p style="font-size: 17px; color: #212739; line-height: 1.65; margin: 0 0 10px 0;">Each Article in the <em>Summa</em> takes the form of a debate. It begins with the <strong>Objections</strong>, the strongest arguments against the position Aquinas will defend. Then the <strong>Sed contra</strong>, a brief statement of the opposing view. Then the <strong>Corpus</strong>, where Aquinas gives his own argument. Finally, <strong>Replies to Objections</strong>, addressing each objection stated at the beginning. When you read Article 3, notice that Aquinas opens by presenting arguments that God does not exist, including the argument from evil and the argument from natural explanation. He takes these seriously and answers them at the end. This structure is one of the things that makes Aquinas worth reading as a philosopher, not merely as a theologian.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE FIVE WAYS</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #B88E3B; border: 1px solid #D4DBE4; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B88E3B; margin-bottom: 14px;">&#128218; PART 2 &middot; THE FIVE WAYS</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><strong>The First Way (Motion).</strong> Things change: cold iron becomes hot, a seed becomes a tree. Whatever is moved is moved by another; nothing can bring itself from potentiality to actuality, since it would already need the actuality it is trying to acquire. This chain of movers cannot regress infinitely, or there would be no first mover and therefore no motion at all. But motion exists. Therefore there is a first mover, moved by no other: "this everyone understands to be God."</p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><strong>The Second Way (Causation).</strong> Nothing is the efficient cause of itself. A chain of causes cannot regress infinitely, or there would be no first cause, and consequently no ultimate or intermediate effects either. Therefore there is a first efficient cause, caused by nothing prior. Aquinas is not claiming the universe had a beginning in time here; that is a separate question. He is arguing that even an eternal universe needs a causal first, or the whole chain of causation is unintelligible.</p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><strong>The Third Way (Contingency).</strong> Things in the world are contingent: they can exist or not exist. If everything were contingent, it is possible for everything to not exist simultaneously, and if there were ever genuinely nothing, nothing could come from it. But there is something now. Therefore not everything is contingent; something exists necessarily, and if that necessity is not borrowed from another, it must belong to a being that is necessary in itself.</p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><strong>The Fourth Way (Degrees of Perfection).</strong> We compare things as more or less good, true, or real, which implies a maximum by which all others are measured. Aquinas borrows the principle that the maximum in any genus causes all others in that genus. The maximum in being is therefore the cause of being and goodness in everything else. This is the Way most contested by modern philosophers, since that borrowed principle is not self-evident outside Aristotelian metaphysics.</p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;"><strong>The Fifth Way (Governance).</strong> Natural bodies without intelligence, like acorns or planets, act consistently toward ends. Non-intelligent things cannot direct themselves toward an end, any more than an arrow can aim itself. Therefore there must be an intelligent being by whom all natural things are directed to their end. This Way connects most directly to the Design Argument you will read in Lesson 5c.</p>
+        <p style="font-size: 17px; color: #212739; line-height: 1.65; margin: 0 0 10px 0;"><strong>The First Way (Motion).</strong> Things change: cold iron becomes hot, a seed becomes a tree. Whatever is moved is moved by another; nothing can bring itself from potentiality to actuality, since it would already need the actuality it is trying to acquire. This chain of movers cannot regress infinitely, or there would be no first mover and therefore no motion at all. But motion exists. Therefore there is a first mover, moved by no other: "this everyone understands to be God."</p>
+        <p style="font-size: 17px; color: #212739; line-height: 1.65; margin: 0 0 10px 0;"><strong>The Second Way (Causation).</strong> Nothing is the efficient cause of itself. A chain of causes cannot regress infinitely, or there would be no first cause, and consequently no ultimate or intermediate effects either. Therefore there is a first efficient cause, caused by nothing prior. Aquinas is not claiming the universe had a beginning in time here; that is a separate question. He is arguing that even an eternal universe needs a causal first, or the whole chain of causation is unintelligible.</p>
+        <p style="font-size: 17px; color: #212739; line-height: 1.65; margin: 0 0 10px 0;"><strong>The Third Way (Contingency).</strong> Things in the world are contingent: they can exist or not exist. If everything were contingent, it is possible for everything to not exist simultaneously, and if there were ever genuinely nothing, nothing could come from it. But there is something now. Therefore not everything is contingent; something exists necessarily, and if that necessity is not borrowed from another, it must belong to a being that is necessary in itself.</p>
+        <p style="font-size: 17px; color: #212739; line-height: 1.65; margin: 0 0 10px 0;"><strong>The Fourth Way (Degrees of Perfection).</strong> We compare things as more or less good, true, or real, which implies a maximum by which all others are measured. Aquinas borrows the principle that the maximum in any genus causes all others in that genus. The maximum in being is therefore the cause of being and goodness in everything else. This is the Way most contested by modern philosophers, since that borrowed principle is not self-evident outside Aristotelian metaphysics.</p>
+        <p style="font-size: 17px; color: #212739; line-height: 1.65; margin: 0 0 10px 0;"><strong>The Fifth Way (Governance).</strong> Natural bodies without intelligence, like acorns or planets, act consistently toward ends. Non-intelligent things cannot direct themselves toward an end, any more than an arrow can aim itself. Therefore there must be an intelligent being by whom all natural things are directed to their end. This Way connects most directly to the Design Argument you will read in Lesson 5c.</p>
 
         <div class="optima-widget ow-select">
           <div class="widget-kicker">&#9889; TRY IT &middot; MATCH THE WAY TO ITS STARTING POINT</div>
@@ -420,17 +424,17 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; AQUINAS'S METHOD, AND WHAT THE WAYS LEAVE OPEN</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #B88E3B; border: 1px solid #D4DBE4; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B88E3B; margin-bottom: 14px;">&#128218; PART 3 &middot; AQUINAS'S METHOD, AND WHAT THE WAYS LEAVE OPEN</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Aquinas argues not that any one Way is conclusive alone, but that together they converge on the same conclusion from different starting points: motion, causation, contingency, gradation, and purpose all point to a first, uncaused, necessary being. Each argument identifies a feature of the world that seems to require an explanation the world itself cannot supply.</p>
+        <p style="font-size: 17px; color: #212739; line-height: 1.65; margin: 0 0 10px 0;">Aquinas argues not that any one Way is conclusive alone, but that together they converge on the same conclusion from different starting points: motion, causation, contingency, gradation, and purpose all point to a first, uncaused, necessary being. Each argument identifies a feature of the world that seems to require an explanation the world itself cannot supply.</p>
 
-        <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
-            <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; A PHILOSOPHICALLY THIN CONCLUSION</div>
-            <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">The Five Ways do not establish that God is personal, loves human beings, responds to prayer, or has communicated with any particular people in history. Those are claims of revealed theology. What the Five Ways establish, if they succeed, is that something exists that is unmoved, uncaused, necessary, maximally perfect, and supremely intelligent. Whether that something is the God of Abraham is a further question the arguments alone do not settle.</div>
+        <div style="background: #F8EBEB; border-left: 5px solid #B2443F; border-top: 3px solid #CF6E74; border-radius: 6px; padding: 14px 20px; margin: 14px 0;">
+            <div style="font-size: 11px; color: #7F3530; margin-bottom: 8px;">&#128161; A PHILOSOPHICALLY THIN CONCLUSION</div>
+            <div style="font-size: 17px; color: #182138; line-height: 1.6;">The Five Ways do not establish that God is personal, loves human beings, responds to prayer, or has communicated with any particular people in history. Those are claims of revealed theology. What the Five Ways establish, if they succeed, is that something exists that is unmoved, uncaused, necessary, maximally perfect, and supremely intelligent. Whether that something is the God of Abraham is a further question the arguments alone do not settle.</div>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">These are the arguments you will work with in your capstone essay. Lesson 5c turns from Aquinas to another thinker who believed, eight centuries later, that the natural world testified to God, in an argument Aquinas would not have recognized as his own.</p>
+        <p style="font-size: 17px; color: #212739; line-height: 1.65; margin: 0 0 10px 0;">These are the arguments you will work with in your capstone essay. Lesson 5c turns from Aquinas to another thinker who believed, eight centuries later, that the natural world testified to God, in an argument Aquinas would not have recognized as his own.</p>
 
         <div class="optima-widget ow-sort" data-done="All six sorted. The Ways give a thin conclusion: a first, necessary, intelligent being, not yet the God of any one religion.">
           <div class="widget-kicker">&#9889; TRY IT &middot; WHAT DO THE FIVE WAYS SETTLE?</div>
@@ -452,26 +456,27 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #182138; border: 1px solid #D4DBE4; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B88E3B; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
         <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
-            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #182138; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
             <div>
-                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Continue to Lesson 5c</strong></div>
-                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">William Paley and the watchmaker analogy.</div>
+                <div style="font-size: 18px; color: #182138; margin-bottom: 4px;"><strong>Continue to Lesson 5c</strong></div>
+                <div style="font-size: 16px; color: #212739; line-height: 1.55;">William Paley and the watchmaker analogy.</div>
             </div>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; HOLD ONTO THIS</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">Aquinas states his opponents' strongest case before he ever states his own. That habit is worth stealing for your capstone essay, whichever Way you choose to challenge or defend.</p>
+    <div style="background: #FFFFFF; border-top: 3px solid #B88E3B; border: 1px solid #D4DBE4; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #B88E3B; margin-bottom: 12px;">&#128170; HOLD ONTO THIS</div>
+        <p style="font-size: 18px; color: #212739; line-height: 1.65; margin: 0;">Aquinas states his opponents' strongest case before he ever states his own. That habit is worth stealing for your capstone essay, whichever Way you choose to challenge or defend.</p>
     </div>
 
 </div>
 
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; PHILOSOPHY HONORS &middot; Quarter 1 &middot; Student Lesson Page</div>
+<div class="th-band th-foot"></div>
+<div style="background: #182138; border-top: 3px solid #CF6E74; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #CF6E74;">Optima Academy Online</span> &middot; PHILOSOPHY HONORS &middot; Quarter 1 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 5b &middot; Aquinas and the Five Ways</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
