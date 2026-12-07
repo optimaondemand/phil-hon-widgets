@@ -5,32 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Philosophy Honors &mdash; Lesson 16c</title>
 <style>
-    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+    body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F6F6F8; }
     .canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
-    .widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
-    .widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
-    .widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
-    .widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+    .optima-widget { background: linear-gradient(135deg, #FBEEE8 0%, #FCF8F4 100%); border: 1px solid #E6D0C4; border-left: 5px solid #D3681E; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+    .widget-kicker { font-size: 11px; color: #964E19; margin-bottom: 10px; letter-spacing: 0.4px; }
+    .widget-question { font-size: 17px; color: #1E1E32; margin-bottom: 14px; line-height: 1.55; }
+    .widget-row { background: #FFFFFF; border: 1px solid #D7D8E1; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+    .widget-row-prompt { font-size: 15px; color: #1E1E32; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
     .widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
-    .widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
-    .widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
-    .widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-options button { background: #FFFFFF; border: 1.5px solid #D7D8E1; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #1E1E32; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+    .widget-options button:hover { background: #F6F6F8; border-color: #EB8052; }
+    .widget-options button.selected { background: #1E1E32; color: #FFFFFF; border-color: #1E1E32; }
     .widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
     .widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
-    .widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+    .widget-feedback { background: #FFFFFF; border-left: 3px solid #D29821; padding: 10px 14px; font-size: 15px; color: #262535; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
     .widget-feedback.show { display: block; }
     .row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
     .row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
-    .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
-    .widget-reset:hover { background: #FDF3E3; }
-    .ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
-    .ow-flip .ow-flip-back { display: none; color: #1a2340; }
+    .widget-reset { background: transparent; border: 1px solid #D29821; color: #D29821; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+    .widget-reset:hover { background: #FFF4E1; }
+    .ow-flip { background: #FFFFFF; border: 1px solid #D7D8E1; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+    .ow-flip .ow-flip-back { display: none; color: #262535; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
     .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
  (before
+    /* ---- Optima themed skin: Cave to Sunlight (ornament band) ---- */
+    .th-band { height: 18px; background-color: #FFFFFF; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='16' viewBox='0 0 22 16'%3E%3Cpath d='M11 16V4M4 16L6.5 7M18 16L15.5 7M0 16L1.5 10M22 16L20.5 10' stroke='%23E0A93B' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='11' cy='2.5' r='2' fill='%23A94A14'/%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: center; border-bottom: 1px solid #E3E7EE; }
+    .th-band.th-foot { border-bottom: 0; border-top: 1px solid #E3E7EE; }
 </style>
 </head>
 <body>
@@ -65,20 +68,20 @@
 -->
 <div id="optima-read-aloud">
 <style>
-    #optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
-    #optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+    #optima-read-aloud { background: linear-gradient(135deg, #FBEEE8 0%, #FCF8F4 100%); border: 1px solid #E6D0C4; border-left: 5px solid #D3681E; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+    #optima-read-aloud .ora-kicker { font-size: 11px; color: #964E19; letter-spacing: 0.4px; margin-bottom: 10px; }
     #optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     #optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
-    #ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
-    #ora-play:hover:enabled { background: #1B2D5E; }
-    #ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
-    #ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
-    #ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
-    #ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
-    #optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
-    #ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+    #ora-play { background: #1E1E32; color: #FFFFFF; border: 1.5px solid #1E1E32; }
+    #ora-play:hover:enabled { background: #2F2F4A; }
+    #ora-play:disabled { background: #D7D8E1; border-color: #D7D8E1; color: #797A8B; cursor: default; }
+    #ora-stop { background: #FFFFFF; color: #1E1E32; border: 1.5px solid #D7D8E1; }
+    #ora-stop:hover:enabled { background: #F6F6F8; border-color: #EB8052; }
+    #ora-stop:disabled { color: #999; border-color: #E8E9EE; cursor: default; }
+    #optima-read-aloud .ora-speed { font-size: 12px; color: #797A8B; display: flex; align-items: center; gap: 6px; }
+    #ora-rate { font-family: inherit; font-size: 13px; color: #1E1E32; border: 1.5px solid #D7D8E1; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
     #ora-status { font-size: 12px; color: #666; }
-    .ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+    .ora-highlight { background: #FFF4E1 !important; box-shadow: inset 4px 0 0 #D29821; border-radius: 4px; transition: background 0.2s; }
 </style>
     <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
     <div class="ora-controls">
@@ -264,83 +267,84 @@
 </div>
 <!-- ═══ END OPTIMA READ-ALOUD PLAYER ═══ -->
 
-<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+<div style="background: #1E1E32; border-bottom: 5px solid #EB8052; padding: 22px 34px;">
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
         <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
         <div>
             <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
-            <div style="font-size: 12px; color: #55c8e8;">An Education Experience Company</div>
+            <div style="font-size: 12px; color: #EB8052;">An Education Experience Company</div>
         </div>
     </div>
     <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">PHILOSOPHY HONORS</div>
 </div>
+<div class="th-band"></div>
 
-<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;">
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
-        <div style="font-size: 17px; color: #0e1c42;">Q2 &middot; Module 5</div>
+<div style="background: #FFFFFF; border-bottom: 2px solid #D7D8E1; display: flex; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D7D8E1;">
+        <div style="font-size: 11px; color: #797A8B; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #1E1E32;">Q2 &middot; Module 5</div>
         <div style="font-size: 12px; color: #666;">The Good Life Together</div>
     </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
-        <div style="font-size: 17px; color: #0e1c42;">Lesson 16c</div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D7D8E1;">
+        <div style="font-size: 11px; color: #797A8B; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #1E1E32;">Lesson 16c</div>
     </div>
-    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
-        <div style="font-size: 17px; color: #0e1c42; font-style: italic;">Summum Bonum or Summum Malum?</div>
+    <div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D7D8E1;">
+        <div style="font-size: 11px; color: #797A8B; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #1E1E32; font-style: italic;">Summum Bonum or Summum Malum?</div>
     </div>
     <div style="flex: 1; min-width: 140px; padding: 12px 16px;">
-        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Module Theme</div>
-        <div style="font-size: 16px; color: #0e1c42;">The Good Life Together</div>
+        <div style="font-size: 11px; color: #797A8B; margin-bottom: 4px;">Module Theme</div>
+        <div style="font-size: 16px; color: #1E1E32;">The Good Life Together</div>
     </div>
 </div>
 
 <div style="padding: 24px 34px;">
 
-    <div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #0e1c42; margin-bottom: 6px;">Lesson 16c</div>
-        <div style="font-size: 22px; color: #0e1c42; margin-bottom: 4px;">Summum Bonum or Summum Malum?</div>
+    <div style="background: #F1F1F5; border-left: 5px solid #1E1E32; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #1E1E32; margin-bottom: 6px;">Lesson 16c</div>
+        <div style="font-size: 22px; color: #1E1E32; margin-bottom: 4px;">Summum Bonum or Summum Malum?</div>
         <div style="font-size: 16px; color: #666;">Lesson</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
-        <div style="font-size: 20px; color: #0e1c42; font-style: italic; margin-bottom: 10px;">What if politics isn't built on the highest good at all, but on the one thing everyone, saint and sinner alike, wants to avoid?</div>
-        <div style="font-size: 18px; color: #1a2340; line-height: 1.65;">Plato and Aristotle built political philosophy around the <em>summum bonum</em>, the highest good. Hobbes rejects this entirely and grounds politics instead in the <em>summum malum</em>, the greatest evil: violent death. This lesson examines that shift and locates Hobbes in relation to every thinker this course has studied.</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #D29821; border: 1px solid #D7D8E1; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #D29821; margin-bottom: 12px;">&#128214; TODAY'S FOCUS</div>
+        <div style="font-size: 20px; color: #1E1E32; font-style: italic; margin-bottom: 10px;">What if politics isn't built on the highest good at all, but on the one thing everyone, saint and sinner alike, wants to avoid?</div>
+        <div style="font-size: 18px; color: #262535; line-height: 1.65;">Plato and Aristotle built political philosophy around the <em>summum bonum</em>, the highest good. Hobbes rejects this entirely and grounds politics instead in the <em>summum malum</em>, the greatest evil: violent death. This lesson examines that shift and locates Hobbes in relation to every thinker this course has studied.</div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
+    <div style="background: #FFFFFF; border: 1px solid #D7D8E1; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #D29821; margin-bottom: 14px;">&#127919; BY THE END OF THIS LESSON YOU WILL BE ABLE TO&hellip;</div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain why Hobbes denies there is a <em>summum bonum</em>, and why he grounds politics in the <em>summum malum</em> instead.</div>
-        </div>
-        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> explain the logic of the Hobbesian social contract and what it does and does not include.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #D29821; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="font-size: 18px; color: #262535; line-height: 1.65;"><strong>I will be able to</strong> explain why Hobbes denies there is a <em>summum bonum</em>, and why he grounds politics in the <em>summum malum</em> instead.</div>
         </div>
         <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
-            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #C7922C; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.65;"><strong>I will be able to</strong> locate Hobbes's position against Plato, Aristotle, Mill, and Kant.</div>
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #D29821; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">2</div>
+            <div style="font-size: 18px; color: #262535; line-height: 1.65;"><strong>I will be able to</strong> explain the logic of the Hobbesian social contract and what it does and does not include.</div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px;">
+            <div style="min-width: 26px; height: 26px; border-radius: 50%; background: #D29821; color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">3</div>
+            <div style="font-size: 18px; color: #262535; line-height: 1.65;"><strong>I will be able to</strong> locate Hobbes's position against Plato, Aristotle, Mill, and Kant.</div>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128203; WHAT YOU NEED FOR THIS LESSON</div>
-        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #c7922c; font-size: 18px; flex-shrink: 0;">&#9654;</span>
-            <div style="font-size: 18px; color: #1a2340; line-height: 1.6;">Thomas Hobbes, <em>Leviathan</em>, Chapter 11 (continued) and Chapter 17 (selections)</div>
+    <div style="background: #FFFFFF; border: 1px solid #D7D8E1; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #D29821; margin-bottom: 14px;">&#128203; WHAT YOU NEED FOR THIS LESSON</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D7D8E1; padding-left: 14px;"><span style="color: #D29821; font-size: 18px; flex-shrink: 0;">&#9654;</span>
+            <div style="font-size: 18px; color: #262535; line-height: 1.6;">Thomas Hobbes, <em>Leviathan</em>, Chapter 11 (continued) and Chapter 17 (selections)</div>
         </div>
     </div>
 
-    <div style="background: #E8F6FB; border-left: 5px solid #2196D0; border-top: 3px solid #55C8E8; border-radius: 6px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #1B6A94; margin-bottom: 12px;">&#128214; PRIMARY SOURCE</div>
-        <div style="font-size: 18px; color: #0E1C42; line-height: 1.65; margin-bottom: 14px;">Read <em>Desire and the Denial of the Highest Good</em> before you continue.</div>
-        <iframe src="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_16_Reading_1_Desire_and_the_Denial_of_the_Highest_Good.pdf" width="100%" height="500" style="border: 1px solid #D0D9E8; border-radius: 6px; display: block;" loading="lazy"></iframe>
-        <div style="margin-top: 10px; font-size: 14px; color: #666;">If the reading does not load, <a href="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_16_Reading_1_Desire_and_the_Denial_of_the_Highest_Good.pdf" target="_blank" style="color: #1B6A94;">open it in a new tab</a>.</div>
+    <div style="background: #FBEEE8; border-left: 5px solid #D3681E; border-top: 3px solid #EB8052; border-radius: 6px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #964E19; margin-bottom: 12px;">&#128214; PRIMARY SOURCE</div>
+        <div style="font-size: 18px; color: #1E1E32; line-height: 1.65; margin-bottom: 14px;">Read <em>Desire and the Denial of the Highest Good</em> before you continue.</div>
+        <iframe src="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_16_Reading_1_Desire_and_the_Denial_of_the_Highest_Good.pdf" width="100%" height="500" style="border: 1px solid #D7D8E1; border-radius: 6px; display: block;" loading="lazy"></iframe>
+        <div style="margin-top: 10px; font-size: 14px; color: #666;">If the reading does not load, <a href="https://optimaondemand.github.io/phil-hon-widgets/sources/Week_16_Reading_1_Desire_and_the_Denial_of_the_Highest_Good.pdf" target="_blank" style="color: #964E19;">open it in a new tab</a>.</div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 1 &middot; HOBBES DENIES THE <em>SUMMUM BONUM</em></div>
+    <div style="background: #FFFFFF; border-top: 3px solid #D29821; border: 1px solid #D7D8E1; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #D29821; margin-bottom: 14px;">&#128218; PART 1 &middot; HOBBES DENIES THE <em>SUMMUM BONUM</em></div>
 
         <div class="optima-widget ow-reflect">
           <div class="widget-kicker">&#9889; QUICK CHECK-IN</div>
@@ -353,14 +357,14 @@
           <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Hobbes states his break with the ancient tradition directly: "The philosophers of old did in vain... dispute about whether happiness was to be placed in riches, or bodily pleasures, or virtue, or some other thing. For they spoke without grounds, since there is no such <em>finis ultimus</em> (utmost aim) nor <em>summum bonum</em> (greatest good) as is spoken of in the books of the old moral philosophers." (<em>Leviathan</em>, ch. 11) Aristotle argued <em>eudaimonia</em> was the final end organizing all human activity; Plato argued the Form of the Good was the highest reality. Hobbes says: there is no such shared end. If politics cannot be organized around a shared vision of the good life, because people disagree too fundamentally about what that is, then a politics that tries to enforce one vision will necessarily oppress those who hold different ones.</p>
+        <p style="font-size: 17px; color: #262535; line-height: 1.65; margin: 0 0 10px 0;">Hobbes states his break with the ancient tradition directly: "The philosophers of old did in vain... dispute about whether happiness was to be placed in riches, or bodily pleasures, or virtue, or some other thing. For they spoke without grounds, since there is no such <em>finis ultimus</em> (utmost aim) nor <em>summum bonum</em> (greatest good) as is spoken of in the books of the old moral philosophers." (<em>Leviathan</em>, ch. 11) Aristotle argued <em>eudaimonia</em> was the final end organizing all human activity; Plato argued the Form of the Good was the highest reality. Hobbes says: there is no such shared end. If politics cannot be organized around a shared vision of the good life, because people disagree too fundamentally about what that is, then a politics that tries to enforce one vision will necessarily oppress those who hold different ones.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 2 &middot; THE <em>SUMMUM MALUM</em> AND THE SOCIAL CONTRACT</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #D29821; border: 1px solid #D7D8E1; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #D29821; margin-bottom: 14px;">&#128218; PART 2 &middot; THE <em>SUMMUM MALUM</em> AND THE SOCIAL CONTRACT</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">If there is no highest good to build on, Hobbes builds instead on the <strong><em>summum malum</em></strong>, the greatest evil: violent, premature death. People disagree about the good life, but everyone, the miser and the philosopher alike, shares the desire to keep living. This universal aversion is the one thing Hobbes can use as a foundation that imposes no particular vision of the good on anyone. Politics, on this account, is not about helping people flourish in a shared way; it is about keeping them alive and secure, leaving the good life itself to individuals. This is the philosophical foundation of what is called <strong>liberalism</strong> in the philosophical sense: the state is neutral about the good life and exists to protect security and rights.</p>
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The Hobbesian social contract follows directly: rational individuals recognize the state of nature is unbearable and agree, each with everyone else, to surrender their unlimited natural right to a sovereign with authority to make and enforce law. The sovereign is not a party to the contract and cannot breach it. What is in the contract: the surrender of unlimited freedom for security. What is not in it: any agreement about the good life, virtue, the soul, or God, all of which are left to individuals.</p>
+        <p style="font-size: 17px; color: #262535; line-height: 1.65; margin: 0 0 10px 0;">If there is no highest good to build on, Hobbes builds instead on the <strong><em>summum malum</em></strong>, the greatest evil: violent, premature death. People disagree about the good life, but everyone, the miser and the philosopher alike, shares the desire to keep living. This universal aversion is the one thing Hobbes can use as a foundation that imposes no particular vision of the good on anyone. Politics, on this account, is not about helping people flourish in a shared way; it is about keeping them alive and secure, leaving the good life itself to individuals. This is the philosophical foundation of what is called <strong>liberalism</strong> in the philosophical sense: the state is neutral about the good life and exists to protect security and rights.</p>
+        <p style="font-size: 17px; color: #262535; line-height: 1.65; margin: 0 0 10px 0;">The Hobbesian social contract follows directly: rational individuals recognize the state of nature is unbearable and agree, each with everyone else, to surrender their unlimited natural right to a sovereign with authority to make and enforce law. The sovereign is not a party to the contract and cannot breach it. What is in the contract: the surrender of unlimited freedom for security. What is not in it: any agreement about the good life, virtue, the soul, or God, all of which are left to individuals.</p>
 
         <div class="optima-widget ow-sort" data-done="All six sorted. The contract trades freedom for security and leaves the good life to each person.">
           <div class="widget-kicker">&#9889; TRY IT &middot; WHAT IS IN THE CONTRACT?</div>
@@ -382,57 +386,58 @@
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 14px;">&#128218; PART 3 &middot; A PHILOSOPHICAL INVENTORY</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #D29821; border: 1px solid #D7D8E1; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #D29821; margin-bottom: 14px;">&#128218; PART 3 &middot; A PHILOSOPHICAL INVENTORY</div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Hobbes's position can be located against everything you have studied this semester. Tap each card to see how he answers, or challenges, the thinkers you already know.</p>
+        <p style="font-size: 17px; color: #262535; line-height: 1.65; margin: 0 0 10px 0;">Hobbes's position can be located against everything you have studied this semester. Tap each card to see how he answers, or challenges, the thinkers you already know.</p>
 
         <div class="optima-widget">
           <div class="widget-kicker">&#9889; TAP TO REVEAL &middot; HOBBES AGAINST THE COURSE</div>
           <div class="flip-grid">
             <div class="ow-flip" tabindex="0">
-              <div class="ow-flip-front" style="font-size:17px;color:#0E1C42;"><strong>Against Plato</strong></div>
+              <div class="ow-flip-front" style="font-size:17px;color:#1E1E32;"><strong>Against Plato</strong></div>
               <div class="ow-flip-back" style="font-size:14px;line-height:1.5;">The <em>Republic</em> assumes an objective good, the Form of the Good, that a just city and soul are oriented toward. Hobbes denies any such good is accessible to political knowledge.</div>
             </div>
             <div class="ow-flip" tabindex="0">
-              <div class="ow-flip-front" style="font-size:17px;color:#0E1C42;"><strong>Against Aristotle</strong></div>
+              <div class="ow-flip-front" style="font-size:17px;color:#1E1E32;"><strong>Against Aristotle</strong></div>
               <div class="ow-flip-back" style="font-size:14px;line-height:1.5;">Aristotle says man is by nature a political animal. Hobbes says man is by nature a solitary individual whose first impulse is self-preservation; community is artificial, built to prevent the worst.</div>
             </div>
             <div class="ow-flip" tabindex="0">
-              <div class="ow-flip-front" style="font-size:17px;color:#0E1C42;"><strong>Against Mill</strong></div>
+              <div class="ow-flip-front" style="font-size:17px;color:#1E1E32;"><strong>Against Mill</strong></div>
               <div class="ow-flip-back" style="font-size:14px;line-height:1.5;">Mill says happiness is the highest good and can guide political arrangement. Hobbes would say Mill's happiness is just one more contested vision of the good, no more binding on everyone than any other.</div>
             </div>
             <div class="ow-flip" tabindex="0">
-              <div class="ow-flip-front" style="font-size:17px;color:#0E1C42;"><strong>Against Kant</strong></div>
+              <div class="ow-flip-front" style="font-size:17px;color:#1E1E32;"><strong>Against Kant</strong></div>
               <div class="ow-flip-back" style="font-size:14px;line-height:1.5;">Kant grounds morality in reason, available to all rational beings. Hobbes would say that without an external enforcer, even people who recognize the categorical imperative have no reliable motive to act on it. You need a sword.</div>
             </div>
           </div>
           <button class="widget-reset">Reset</button>
         </div>
 
-        <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 14px 0 10px 0;">Hobbes is not obviously right. But he identifies a permanent tension that has never been fully resolved: organizing political life around a shared vision of the good, versus organizing it around the minimal conditions for peaceful coexistence. Week 17 turns to Aristotle's <em>Politics</em>, written two thousand years before Hobbes but a direct challenge to everything this week has argued.</p>
+        <p style="font-size: 17px; color: #262535; line-height: 1.65; margin: 14px 0 10px 0;">Hobbes is not obviously right. But he identifies a permanent tension that has never been fully resolved: organizing political life around a shared vision of the good, versus organizing it around the minimal conditions for peaceful coexistence. Week 17 turns to Aristotle's <em>Politics</em>, written two thousand years before Hobbes but a direct challenge to everything this week has argued.</p>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
+    <div style="background: #FFFFFF; border-top: 3px solid #1E1E32; border: 1px solid #D7D8E1; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #D29821; margin-bottom: 16px;">&#10145;&#65039; WHAT YOU'LL DO NEXT</div>
         <div style="display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;">
-            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #0E1C42; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
+            <div style="min-width: 34px; height: 34px; border-radius: 50%; background: #1E1E32; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">1</div>
             <div>
-                <div style="font-size: 18px; color: #0e1c42; margin-bottom: 4px;"><strong>Week 16 Reading Quiz</strong></div>
-                <div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Covers Lessons 16a, 16b, and 16c. In Canvas.</div>
+                <div style="font-size: 18px; color: #1E1E32; margin-bottom: 4px;"><strong>Week 16 Reading Quiz</strong></div>
+                <div style="font-size: 16px; color: #262535; line-height: 1.55;">Covers Lessons 16a, 16b, and 16c. In Canvas.</div>
             </div>
         </div>
     </div>
 
-    <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
-        <div style="font-size: 11px; color: #c7922c; margin-bottom: 12px;">&#128170; HOLD ONTO THIS</div>
-        <p style="font-size: 18px; color: #1a2340; line-height: 1.65; margin: 0;">A state built on avoiding the worst asks much less of its citizens than a state built on achieving the best. Whether that is a strength or a weakness is the argument the rest of this module puts to the test.</p>
+    <div style="background: #FFFFFF; border-top: 3px solid #D29821; border: 1px solid #D7D8E1; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #D29821; margin-bottom: 12px;">&#128170; HOLD ONTO THIS</div>
+        <p style="font-size: 18px; color: #262535; line-height: 1.65; margin: 0;">A state built on avoiding the worst asks much less of its citizens than a state built on achieving the best. Whether that is a strength or a weakness is the argument the rest of this module puts to the test.</p>
     </div>
 
 </div>
 
-<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
-    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55c8e8;">Optima Academy Online</span> &middot; PHILOSOPHY HONORS &middot; Quarter 2 &middot; Student Lesson Page</div>
+<div class="th-band th-foot"></div>
+<div style="background: #1E1E32; border-top: 3px solid #EB8052; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 18px; color: #ffffff; margin-bottom: 6px;"><span style="color: #EB8052;">Optima Academy Online</span> &middot; PHILOSOPHY HONORS &middot; Quarter 2 &middot; Student Lesson Page</div>
     <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Lesson 16c &middot; Summum Bonum or Summum Malum?</div>
     <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online &middot; An Education Experience Company</div>
 </div>
