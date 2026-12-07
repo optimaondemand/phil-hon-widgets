@@ -25,6 +25,7 @@
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
     .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
     .widget-reset:hover { background: #FDF3E3; }
+ (before 
 </style>
 </head>
 <body>
@@ -386,6 +387,25 @@
 
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Kant distinguishes two kinds of practical principle. A <strong>hypothetical imperative</strong> tells you what to do <em>if</em> you want some result: "if you want to be healthy, exercise." It binds only insofar as you have the relevant desire. A <strong>categorical imperative</strong> tells you what to do unconditionally, regardless of desire or circumstance: not "do not lie, if you want a good reputation," but simply, do not lie. The moral law must take this categorical form, since it has to bind every rational being regardless of what they happen to want, and Lesson 14b examines the specific formulas Kant offers for it.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Kant is answering Glaucon and Mill both. Mill's account of the good life rests on happiness, something that happens to you, an experience you have. If justice is valuable only because it makes you happy, the door stays open to a clever person pursuing the appearance of justice while actually chasing whatever maximizes happiness. Kant's account rests instead on the dignity of rational agency itself: the good will is not good because it produces happy results, but because acting from duty is the expression of what is best and most fundamental in a rational being. The unjust person, on this view, is not merely missing higher pleasures or producing aggregate unhappiness; they are failing to live in accordance with their own nature as a rational being, failing to respect the moral law in themselves and in others.</p>
+
+        <div class="optima-widget ow-sort" data-done="All six sorted. The moral law has to be categorical, since it binds every rational being.">
+          <div class="widget-kicker">&#9889; TRY IT &middot; WHICH KIND OF IMPERATIVE?</div>
+          <div class="widget-question">Tap a statement, then tap the kind of imperative it describes.</div>
+          <div class="ow-pool">
+            <button class="ow-chip" data-i="0" data-bin="1" data-why="Yes. Not “do not lie, if you want a good reputation,” but simply, do not lie." data-hint="Does it depend on what you want, or does it apply unconditionally?">Do not lie.</button>
+            <button class="ow-chip" data-i="1" data-bin="0" data-why="Yes. It tells you what to do if you want some result." data-hint="Is there an “if you want” in it?">If you want to be healthy, exercise.</button>
+            <button class="ow-chip" data-i="2" data-bin="0" data-why="Yes. Without the desire, a hypothetical imperative has no hold on you." data-hint="Which kind needs a desire to bind you?">It binds only insofar as you have the relevant desire.</button>
+            <button class="ow-chip" data-i="3" data-bin="1" data-why="Yes. That is why the moral law must take this form." data-hint="Which kind has to bind regardless of desire?">It binds every rational being, whatever they happen to want.</button>
+            <button class="ow-chip" data-i="4" data-bin="0" data-why="Yes. The “if” makes it depend on a desire for a good reputation." data-hint="Look for the condition in the statement.">Do not lie, if you want a good reputation.</button>
+            <button class="ow-chip" data-i="5" data-bin="1" data-why="Yes. Unconditional means categorical." data-hint="Which kind has no condition attached?">It tells you what to do unconditionally, regardless of circumstance.</button>
+          </div>
+          <div class="ow-bins">
+            <div class="ow-bin" data-bin="0"><button class="ow-bin-btn">Hypothetical imperative</button><ul class="ow-bin-items"></ul></div>
+            <div class="ow-bin" data-bin="1"><button class="ow-bin-btn">Categorical imperative</button><ul class="ow-bin-items"></ul></div>
+          </div>
+          <div class="widget-feedback"></div>
+          <button class="widget-reset">Reset</button>
+        </div>
     </div>
 
     <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -449,6 +469,99 @@
       return;
     }
   });
+})();
+</script>
+
+<script>
+/* Optima lesson widgets: sort, order, reveal, step (copied from the history-course engine, variant 1). Added beside the reflect/select script above. */
+(function () {
+  'use strict';
+  function $all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function showFb(w, text, kind) {
+    var fb = w.querySelector('.widget-feedback');
+    if (!fb) return;
+    fb.textContent = text;
+    fb.className = 'widget-feedback show' + (kind ? ' ' + kind : '');
+  }
+  function stepTo(w, n) {
+    var frames = $all(w, '.ow-frame');
+    n = Math.max(0, Math.min(frames.length - 1, n));
+    frames.forEach(function (f, i) { f.classList.toggle('on', i === n); });
+    w.setAttribute('data-frame', String(n));
+    var c = w.querySelector('.ow-step-count');
+    if (c) c.textContent = 'Step ' + (n + 1) + ' of ' + frames.length;
+    var back = w.querySelector('.ow-back'), next = w.querySelector('.ow-next');
+    if (back) back.disabled = n === 0;
+    if (next) next.disabled = n === frames.length - 1;
+  }
+  function resetExtra(w) {
+    $all(w, 'details').forEach(function (d) { d.removeAttribute('open'); });
+    var line = w.querySelector('.ow-line');
+    if (line) { line.innerHTML = ''; w.setAttribute('data-next', '0'); }
+    var pool = w.querySelector('.ow-pool');
+    if (pool) {
+      $all(w, '.ow-chip').sort(function (a, b) { return a.getAttribute('data-i') - b.getAttribute('data-i'); })
+        .forEach(function (c) { c.classList.remove('placed', 'selected'); pool.appendChild(c); });
+    }
+    $all(w, '.ow-bin-items').forEach(function (u) { u.innerHTML = ''; });
+    if ($all(w, '.ow-frame').length) stepTo(w, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var reset = t.closest('.widget-reset');
+    if (reset) { resetExtra(reset.closest('.optima-widget')); return; }
+    var w = t.closest('.optima-widget');
+    if (!w) return;
+
+    var chip = t.closest('.ow-order .ow-chip');
+    if (chip) {
+      var next = parseInt(w.getAttribute('data-next') || '0', 10);
+      var total = $all(w, '.ow-chip').length;
+      if (parseInt(chip.getAttribute('data-pos'), 10) === next) {
+        chip.classList.add('placed');
+        var li = document.createElement('li');
+        li.textContent = chip.textContent;
+        w.querySelector('.ow-line').appendChild(li);
+        w.setAttribute('data-next', String(next + 1));
+        if (next + 1 === total) showFb(w, w.getAttribute('data-done') || 'That is the whole sequence.', 'correct');
+        else showFb(w, 'Yes. What came next?', 'correct');
+      } else {
+        showFb(w, w.getAttribute('data-nudge') || 'Not the next one. Think about what had to come first.', 'incorrect');
+      }
+      return;
+    }
+
+    var sortChip = t.closest('.ow-sort .ow-chip');
+    if (sortChip) {
+      var was = sortChip.classList.contains('selected');
+      $all(w, '.ow-chip').forEach(function (c) { c.classList.remove('selected'); });
+      if (!was) sortChip.classList.add('selected');
+      return;
+    }
+    var binBtn = t.closest('.ow-sort .ow-bin-btn');
+    if (binBtn) {
+      var sel = w.querySelector('.ow-chip.selected');
+      if (!sel) { showFb(w, 'Tap one of the items first, then tap the group where it belongs.', ''); return; }
+      var bin = binBtn.closest('.ow-bin');
+      if (sel.getAttribute('data-bin') === bin.getAttribute('data-bin')) {
+        sel.classList.remove('selected');
+        sel.classList.add('placed');
+        var item = document.createElement('li');
+        item.textContent = sel.textContent;
+        bin.querySelector('.ow-bin-items').appendChild(item);
+        var left = $all(w, '.ow-chip:not(.placed)').length;
+        showFb(w, (sel.getAttribute('data-why') || 'Right.') + (left ? '' : ' ' + (w.getAttribute('data-done') || 'All sorted.')), 'correct');
+      } else {
+        showFb(w, sel.getAttribute('data-hint') || 'Not that group. Look again at what the lesson says.', 'incorrect');
+      }
+      return;
+    }
+
+    if (t.closest('.ow-back')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) - 1); return; }
+    if (t.closest('.ow-next')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) + 1); return; }
+  });
+  function initAll() { $all(document, '.ow-step').forEach(function (w) { stepTo(w, 0); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll); else initAll();
 })();
 </script>
 
