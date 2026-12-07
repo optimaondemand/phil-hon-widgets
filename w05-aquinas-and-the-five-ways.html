@@ -25,6 +25,28 @@
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
     .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
     .widget-reset:hover { background: #FDF3E3; }
+    /* ---- Optima lesson widgets: sort, order, reveal, step (history-course engines, variant 1) ---- */
+    .ow-chip, .ow-bin-btn, .ow-nav button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; line-height: 1.4; }
+    .ow-chip:hover, .ow-bin-btn:hover, .ow-nav button:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    .ow-chip.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-feedback.correct { background: #D8F0DD; border-left-color: #2A9D5C; color: #1A6B3D; }
+    .widget-feedback.incorrect { background: #FDECEC; border-left-color: #C0392B; color: #8A1F16; }
+    .ow-reveal { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 8px; }
+    .ow-reveal summary { cursor: pointer; font-size: 15px; color: #0E1C42; line-height: 1.5; }
+    .ow-reveal-body { margin-top: 10px; padding: 10px 14px; border-left: 3px solid #C7922C; background: #FDF9F0; font-size: 15px; color: #1a2340; line-height: 1.55; border-radius: 4px; }
+    .ow-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .ow-chip.placed { display: none; }
+    .ow-line { margin: 0 0 10px 0; padding: 0 0 0 24px; font-size: 15px; color: #0E1C42; line-height: 1.55; }
+    .ow-line li { margin-bottom: 4px; }
+    .ow-line:empty { display: none; }
+    .ow-bins { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+    .ow-bin { flex: 1; min-width: 180px; background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 10px 12px; }
+    .ow-bin-btn { width: 100%; font-weight: 600; background: #F4F6FA; }
+    .ow-bin-items { list-style: none; margin: 8px 0 0 0; padding: 0; font-size: 14px; color: #1A6B3D; line-height: 1.45; }
+    .ow-bin-items li { background: #D8F0DD; border-left: 3px solid #2A9D5C; border-radius: 4px; padding: 5px 9px; margin-bottom: 5px; }
+    .ow-frame { display: none; }
+    .ow-frame.on { display: block; }
+    .ow-step-count { font-size: 13px; color: #6b7a99; }
 </style>
 </head>
 <body>
@@ -409,6 +431,25 @@
         </div>
 
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">These are the arguments you will work with in your capstone essay. Lesson 5c turns from Aquinas to another thinker who believed, eight centuries later, that the natural world testified to God, in an argument Aquinas would not have recognized as his own.</p>
+
+        <div class="optima-widget ow-sort" data-done="All six sorted. The Ways give a thin conclusion: a first, necessary, intelligent being, not yet the God of any one religion.">
+          <div class="widget-kicker">&#9889; TRY IT &middot; WHAT DO THE FIVE WAYS SETTLE?</div>
+          <div class="widget-question">Tap an item, then tap the group it belongs to.</div>
+          <div class="ow-pool">
+            <button class="ow-chip" data-i="0" data-bin="0" data-why="Yes. The Ways, if they succeed, show something unmoved, uncaused, and necessary." data-hint="Is this a claim about the first cause, or about a specific religion?">Something exists that is unmoved and uncaused.</button>
+            <button class="ow-chip" data-i="1" data-bin="1" data-why="Right. That is a claim of revealed theology, not something the Ways show." data-hint="The Part says the Ways do not establish that God is personal or loving.">God loves human beings.</button>
+            <button class="ow-chip" data-i="2" data-bin="0" data-why="Yes. Necessary and maximally perfect are named as what the Ways aim to show." data-hint="Check the list of what the Ways establish, if they succeed.">That something is necessary and maximally perfect.</button>
+            <button class="ow-chip" data-i="3" data-bin="1" data-why="Right. Whether God responds to prayer is not settled by the arguments alone." data-hint="Is this about a first cause, or about how God relates to people?">God answers prayer.</button>
+            <button class="ow-chip" data-i="4" data-bin="0" data-why="Yes. The Fifth Way points to an intelligent being who directs natural things." data-hint="Think of the Fifth Way and the arrow that cannot aim itself.">That something is supremely intelligent.</button>
+            <button class="ow-chip" data-i="5" data-bin="1" data-why="Right. That is a further question the arguments alone do not settle." data-hint="The Part says this is a further question beyond what the Ways show.">The first being is the God of Abraham.</button>
+          </div>
+          <div class="ow-bins">
+            <div class="ow-bin" data-bin="0"><button class="ow-bin-btn">The Ways aim to establish this</button><ul class="ow-bin-items"></ul></div>
+            <div class="ow-bin" data-bin="1"><button class="ow-bin-btn">The Ways leave this open</button><ul class="ow-bin-items"></ul></div>
+          </div>
+          <div class="widget-feedback"></div>
+          <button class="widget-reset">Reset</button>
+        </div>
     </div>
 
     <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -472,6 +513,99 @@
       return;
     }
   });
+})();
+</script>
+
+<script>
+/* Optima lesson widgets: sort, order, reveal, step (copied from the history-course engine, variant 1). Added beside the reflect/select script above. */
+(function () {
+  'use strict';
+  function $all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function showFb(w, text, kind) {
+    var fb = w.querySelector('.widget-feedback');
+    if (!fb) return;
+    fb.textContent = text;
+    fb.className = 'widget-feedback show' + (kind ? ' ' + kind : '');
+  }
+  function stepTo(w, n) {
+    var frames = $all(w, '.ow-frame');
+    n = Math.max(0, Math.min(frames.length - 1, n));
+    frames.forEach(function (f, i) { f.classList.toggle('on', i === n); });
+    w.setAttribute('data-frame', String(n));
+    var c = w.querySelector('.ow-step-count');
+    if (c) c.textContent = 'Step ' + (n + 1) + ' of ' + frames.length;
+    var back = w.querySelector('.ow-back'), next = w.querySelector('.ow-next');
+    if (back) back.disabled = n === 0;
+    if (next) next.disabled = n === frames.length - 1;
+  }
+  function resetExtra(w) {
+    $all(w, 'details').forEach(function (d) { d.removeAttribute('open'); });
+    var line = w.querySelector('.ow-line');
+    if (line) { line.innerHTML = ''; w.setAttribute('data-next', '0'); }
+    var pool = w.querySelector('.ow-pool');
+    if (pool) {
+      $all(w, '.ow-chip').sort(function (a, b) { return a.getAttribute('data-i') - b.getAttribute('data-i'); })
+        .forEach(function (c) { c.classList.remove('placed', 'selected'); pool.appendChild(c); });
+    }
+    $all(w, '.ow-bin-items').forEach(function (u) { u.innerHTML = ''; });
+    if ($all(w, '.ow-frame').length) stepTo(w, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var reset = t.closest('.widget-reset');
+    if (reset) { resetExtra(reset.closest('.optima-widget')); return; }
+    var w = t.closest('.optima-widget');
+    if (!w) return;
+
+    var chip = t.closest('.ow-order .ow-chip');
+    if (chip) {
+      var next = parseInt(w.getAttribute('data-next') || '0', 10);
+      var total = $all(w, '.ow-chip').length;
+      if (parseInt(chip.getAttribute('data-pos'), 10) === next) {
+        chip.classList.add('placed');
+        var li = document.createElement('li');
+        li.textContent = chip.textContent;
+        w.querySelector('.ow-line').appendChild(li);
+        w.setAttribute('data-next', String(next + 1));
+        if (next + 1 === total) showFb(w, w.getAttribute('data-done') || 'That is the whole sequence.', 'correct');
+        else showFb(w, 'Yes. What came next?', 'correct');
+      } else {
+        showFb(w, w.getAttribute('data-nudge') || 'Not the next one. Think about what had to come first.', 'incorrect');
+      }
+      return;
+    }
+
+    var sortChip = t.closest('.ow-sort .ow-chip');
+    if (sortChip) {
+      var was = sortChip.classList.contains('selected');
+      $all(w, '.ow-chip').forEach(function (c) { c.classList.remove('selected'); });
+      if (!was) sortChip.classList.add('selected');
+      return;
+    }
+    var binBtn = t.closest('.ow-sort .ow-bin-btn');
+    if (binBtn) {
+      var sel = w.querySelector('.ow-chip.selected');
+      if (!sel) { showFb(w, 'Tap one of the items first, then tap the group where it belongs.', ''); return; }
+      var bin = binBtn.closest('.ow-bin');
+      if (sel.getAttribute('data-bin') === bin.getAttribute('data-bin')) {
+        sel.classList.remove('selected');
+        sel.classList.add('placed');
+        var item = document.createElement('li');
+        item.textContent = sel.textContent;
+        bin.querySelector('.ow-bin-items').appendChild(item);
+        var left = $all(w, '.ow-chip:not(.placed)').length;
+        showFb(w, (sel.getAttribute('data-why') || 'Right.') + (left ? '' : ' ' + (w.getAttribute('data-done') || 'All sorted.')), 'correct');
+      } else {
+        showFb(w, sel.getAttribute('data-hint') || 'Not that group. Look again at what the lesson says.', 'incorrect');
+      }
+      return;
+    }
+
+    if (t.closest('.ow-back')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) - 1); return; }
+    if (t.closest('.ow-next')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) + 1); return; }
+  });
+  function initAll() { $all(document, '.ow-step').forEach(function (w) { stepTo(w, 0); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll); else initAll();
 })();
 </script>
 
