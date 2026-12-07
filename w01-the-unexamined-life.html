@@ -27,7 +27,7 @@
     .widget-reset:hover { background: #FDF3E3; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
-</style>
+ (before </style>
 </head>
 <body>
 <div class="canvas-frame">
@@ -399,6 +399,24 @@
 
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">What follows the death sentence is the most remarkable part of the <em>Apology</em>. Socrates speaks to the jurors with curiosity rather than devastation. He offers two possibilities: either death is a kind of dreamless sleep, and who would not choose an undisturbed night's sleep over all the pleasant days of a life? Or death is a passage to another place where the souls of the dead continue, and if so, what philosopher would not want to go there, to keep examining the great questions with interlocutors who have had far longer to think about them?</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">&ldquo;What would not a man give,&rdquo; he says, &ldquo;if he might converse with Orpheus and Musaeus and Hesiod and Homer? Nay, if this be true, let me die again and again.&rdquo; <em>(Apology, 41c)</em> This is not whistling in the dark. Socrates applies, at the moment of his own death sentence, the same disposition he applied to every other question: take it seriously, examine it honestly, see where the reasoning leads.</p>
+            <div class="optima-widget ow-sort" data-done="All six sorted. In both cases Socrates takes the question seriously and finds a reason not to fear it.">
+          <div class="widget-kicker">&#9889; TRY IT &middot; TWO WAYS TO THINK ABOUT DEATH</div>
+          <div class="widget-question">Socrates offers two possibilities about death. Tap an item, then tap the possibility it belongs to.</div>
+          <div class="ow-pool">
+            <button class="ow-chip" data-i="0" data-bin="1" data-why="Right. In this possibility the souls of the dead continue somewhere else." data-hint="Which possibility has the souls of the dead continuing in another place?">The souls of the dead continue in another place</button>
+            <button class="ow-chip" data-i="1" data-bin="0" data-why="Right. He asks who would not choose an undisturbed night's sleep over all the pleasant days of a life." data-hint="Which possibility is about an undisturbed night's sleep?">Who would not choose an undisturbed night's sleep over all the pleasant days of a life?</button>
+            <button class="ow-chip" data-i="2" data-bin="1" data-why="Right. Conversing with Orpheus, Musaeus, Hesiod, and Homer is only possible if the dead go on somewhere." data-hint="Who could he talk with, and where would that have to happen?">A chance to converse with Orpheus, Musaeus, Hesiod, and Homer</button>
+            <button class="ow-chip" data-i="3" data-bin="0" data-why="Right. Dreamless sleep means nothing disturbs the sleeper." data-hint="Think about a sleep with no dreams at all.">A kind of dreamless sleep</button>
+            <button class="ow-chip" data-i="4" data-bin="1" data-why="Right. A philosopher would want to keep examining the great questions with people who have had far longer to think about them." data-hint="Where could a philosopher keep examining the great questions?">A place to keep examining the great questions with people who have had far longer to think</button>
+            <button class="ow-chip" data-i="5" data-bin="0" data-why="Right. Sleep with nothing disturbing it is the first possibility." data-hint="Which possibility ends all disturbance?">Nothing disturbs the sleeper at all</button>
+          </div>
+          <div class="ow-bins">
+            <div class="ow-bin" data-bin="0"><button class="ow-bin-btn">Death is a dreamless sleep</button><ul class="ow-bin-items"></ul></div>
+            <div class="ow-bin" data-bin="1"><button class="ow-bin-btn">Death is a passage to another place</button><ul class="ow-bin-items"></ul></div>
+          </div>
+          <div class="widget-feedback"></div>
+          <button class="widget-reset">Reset</button>
+        </div>
     </div>
 
     <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -476,6 +494,99 @@
       return;
     }
   });
+})();
+</script>
+
+<script>
+/* Optima lesson widgets: sort, order, reveal, step (copied from the history-course engine, variant 1). Added beside the reflect/select script above. */
+(function () {
+  'use strict';
+  function $all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function showFb(w, text, kind) {
+    var fb = w.querySelector('.widget-feedback');
+    if (!fb) return;
+    fb.textContent = text;
+    fb.className = 'widget-feedback show' + (kind ? ' ' + kind : '');
+  }
+  function stepTo(w, n) {
+    var frames = $all(w, '.ow-frame');
+    n = Math.max(0, Math.min(frames.length - 1, n));
+    frames.forEach(function (f, i) { f.classList.toggle('on', i === n); });
+    w.setAttribute('data-frame', String(n));
+    var c = w.querySelector('.ow-step-count');
+    if (c) c.textContent = 'Step ' + (n + 1) + ' of ' + frames.length;
+    var back = w.querySelector('.ow-back'), next = w.querySelector('.ow-next');
+    if (back) back.disabled = n === 0;
+    if (next) next.disabled = n === frames.length - 1;
+  }
+  function resetExtra(w) {
+    $all(w, 'details').forEach(function (d) { d.removeAttribute('open'); });
+    var line = w.querySelector('.ow-line');
+    if (line) { line.innerHTML = ''; w.setAttribute('data-next', '0'); }
+    var pool = w.querySelector('.ow-pool');
+    if (pool) {
+      $all(w, '.ow-chip').sort(function (a, b) { return a.getAttribute('data-i') - b.getAttribute('data-i'); })
+        .forEach(function (c) { c.classList.remove('placed', 'selected'); pool.appendChild(c); });
+    }
+    $all(w, '.ow-bin-items').forEach(function (u) { u.innerHTML = ''; });
+    if ($all(w, '.ow-frame').length) stepTo(w, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var reset = t.closest('.widget-reset');
+    if (reset) { resetExtra(reset.closest('.optima-widget')); return; }
+    var w = t.closest('.optima-widget');
+    if (!w) return;
+
+    var chip = t.closest('.ow-order .ow-chip');
+    if (chip) {
+      var next = parseInt(w.getAttribute('data-next') || '0', 10);
+      var total = $all(w, '.ow-chip').length;
+      if (parseInt(chip.getAttribute('data-pos'), 10) === next) {
+        chip.classList.add('placed');
+        var li = document.createElement('li');
+        li.textContent = chip.textContent;
+        w.querySelector('.ow-line').appendChild(li);
+        w.setAttribute('data-next', String(next + 1));
+        if (next + 1 === total) showFb(w, w.getAttribute('data-done') || 'That is the whole sequence.', 'correct');
+        else showFb(w, 'Yes. What came next?', 'correct');
+      } else {
+        showFb(w, w.getAttribute('data-nudge') || 'Not the next one. Think about what had to come first.', 'incorrect');
+      }
+      return;
+    }
+
+    var sortChip = t.closest('.ow-sort .ow-chip');
+    if (sortChip) {
+      var was = sortChip.classList.contains('selected');
+      $all(w, '.ow-chip').forEach(function (c) { c.classList.remove('selected'); });
+      if (!was) sortChip.classList.add('selected');
+      return;
+    }
+    var binBtn = t.closest('.ow-sort .ow-bin-btn');
+    if (binBtn) {
+      var sel = w.querySelector('.ow-chip.selected');
+      if (!sel) { showFb(w, 'Tap one of the items first, then tap the group where it belongs.', ''); return; }
+      var bin = binBtn.closest('.ow-bin');
+      if (sel.getAttribute('data-bin') === bin.getAttribute('data-bin')) {
+        sel.classList.remove('selected');
+        sel.classList.add('placed');
+        var item = document.createElement('li');
+        item.textContent = sel.textContent;
+        bin.querySelector('.ow-bin-items').appendChild(item);
+        var left = $all(w, '.ow-chip:not(.placed)').length;
+        showFb(w, (sel.getAttribute('data-why') || 'Right.') + (left ? '' : ' ' + (w.getAttribute('data-done') || 'All sorted.')), 'correct');
+      } else {
+        showFb(w, sel.getAttribute('data-hint') || 'Not that group. Look again at what the lesson says.', 'incorrect');
+      }
+      return;
+    }
+
+    if (t.closest('.ow-back')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) - 1); return; }
+    if (t.closest('.ow-next')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) + 1); return; }
+  });
+  function initAll() { $all(document, '.ow-step').forEach(function (w) { stepTo(w, 0); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll); else initAll();
 })();
 </script>
 
