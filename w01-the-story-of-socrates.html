@@ -32,7 +32,7 @@
     .ow-flip .ow-flip-back { display: none; color: #1a2340; }
     .ow-flip.flipped .ow-flip-front { display: none; }
     .ow-flip.flipped .ow-flip-back { display: block; }
-</style>
+ (before </style>
 </head>
 <body>
 <div class="canvas-frame">
@@ -405,6 +405,26 @@
             <div style="font-size: 11px; color: #1B6A94; margin-bottom: 8px;">&#128161; HELPFUL TO KNOW</div>
             <div style="font-size: 17px; color: #0E1C42; line-height: 1.6;">Socrates was famously ordinary in his material life: ugly by conventional Greek standards, indifferent to fine food and clothing, able to stand in thought for hours without moving. All of this was reported not as eccentricity but as evidence of a consistent practice. Socrates cared about the soul and its condition, not at all about the body's comforts.</div>
         </div>
+    
+        <div class="optima-widget ow-sort" data-done="All six sorted. Socrates' whole method was talking, and the people who talked with him felt it.">
+          <div class="widget-kicker">&#9889; TRY IT &middot; WHAT SOCRATES DID</div>
+          <div class="widget-question">Tap an item, then tap the group it belongs to.</div>
+          <div class="ow-pool">
+            <button class="ow-chip" data-i="0" data-bin="1" data-why="Right. He left nothing in writing. The dialogues we read are by Plato." data-hint="Who wrote the dialogues we read? Look at the second paragraph.">Wrote treatises explaining his ideas</button>
+            <button class="ow-chip" data-i="1" data-bin="0" data-why="Right. He talked with politicians, craftsmen, poets, generals, and young men." data-hint="Reread the second paragraph: what did he do, obsessively?">Walked the streets of Athens talking with all kinds of people</button>
+            <button class="ow-chip" data-i="2" data-bin="1" data-why="Right. He did not charge fees." data-hint="The lesson lists several things he did not do. Money is one of them.">Charged fees for teaching</button>
+            <button class="ow-chip" data-i="3" data-bin="0" data-why="Right. He claimed not to teach but to help others draw out understanding already inside them." data-hint="Think of the midwife comparison in the first paragraph.">Helped others bring out what was already within them, like a midwife</button>
+            <button class="ow-chip" data-i="4" data-bin="1" data-why="Right. He did not found a school." data-hint="Did Socrates run a school? Check the second paragraph.">Founded a school</button>
+            <button class="ow-chip" data-i="5" data-bin="0" data-why="Right. He pressed until people had to refine their thinking or admit they could not answer." data-hint="Look at the third paragraph: what did he do until people got angry?">Pressed people until they refined their thinking or admitted they could not answer</button>
+          </div>
+          <div class="ow-bins">
+            <div class="ow-bin" data-bin="0"><button class="ow-bin-btn">What Socrates did</button><ul class="ow-bin-items"></ul></div>
+            <div class="ow-bin" data-bin="1"><button class="ow-bin-btn">What he did not do</button><ul class="ow-bin-items"></ul></div>
+          </div>
+          <div class="widget-feedback"></div>
+          <button class="widget-reset">Reset</button>
+        </div>
+
     </div>
 
     <!-- PART 3 -->
@@ -416,6 +436,23 @@
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">He went first to the politicians, the men with the highest reputations for wisdom. He found that while they knew nothing he would call genuine wisdom, they were confidently unaware of this fact. They thought they knew. After examining them, Socrates drew a careful balance: &ldquo;I am likely to be a little wiser than they are to this small extent, that I do not think I know what I do not know.&rdquo; <em>(Apology, 21d)</em></p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">He went next to the poets, expecting better results. But when he questioned them about what their own beautiful lines meant, they could not explain it. They spoke well, but speaking well is not the same as understanding: &ldquo;Not by wisdom do poets write poetry,&rdquo; he observed, &ldquo;but by a sort of genius and inspiration.&rdquo; <em>(Apology, 22c)</em> The craftsmen were different: they knew genuine things, real and demonstrable. But because they were expert in one domain, they assumed their expertise extended to justice, to governance, to what is good for a city.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Socrates concluded that the oracle's meaning was this: human wisdom is worth very little. The person who recognizes this, who neither knows something they do not know nor believes they know something they do not, is by that slender margin wiser than those who are confidently ignorant. The oracle was not complimenting Socrates. It was using him as an illustration.</p>
+    
+        <div class="optima-widget ow-order" data-done="That is the whole investigation. A riddle from a god turned into a lifelong way of questioning people." data-nudge="Not the next one yet. Think about what had to happen first in the story above.">
+          <div class="widget-kicker">&#9889; TRY IT &middot; THE ORACLE INVESTIGATION</div>
+          <div class="widget-question">Tap the steps in the order they happened. Start with the very first one.</div>
+          <div class="ow-pool">
+            <button class="ow-chip" data-i="0" data-pos="3">He questions the poets, who cannot explain their own lines</button>
+            <button class="ow-chip" data-i="1" data-pos="0">Chaerephon asks the oracle at Delphi if anyone is wiser than Socrates, and the answer is no one</button>
+            <button class="ow-chip" data-i="2" data-pos="5">He concludes that human wisdom is worth little, and that knowing you do not know is a slender kind of wisdom</button>
+            <button class="ow-chip" data-i="3" data-pos="2">He questions the politicians and finds they are confidently unaware of their ignorance</button>
+            <button class="ow-chip" data-i="4" data-pos="1">Socrates, sure he is not wise, begins investigating what the god could mean</button>
+            <button class="ow-chip" data-i="5" data-pos="4">He questions the craftsmen, who think skill in one area covers justice and government too</button>
+          </div>
+          <ol class="ow-line"></ol>
+          <div class="widget-feedback"></div>
+          <button class="widget-reset">Reset</button>
+        </div>
+
     </div>
 
     <!-- PART 4 -->
@@ -536,6 +573,99 @@
     var flip = e.target.closest('.ow-flip');
     if (flip) { flip.classList.toggle('flipped'); return; }
   });
+})();
+</script>
+
+<script>
+/* Optima lesson widgets: sort, order, reveal, step (copied from the history-course engine, variant 1). Added beside the reflect/select script above. */
+(function () {
+  'use strict';
+  function $all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function showFb(w, text, kind) {
+    var fb = w.querySelector('.widget-feedback');
+    if (!fb) return;
+    fb.textContent = text;
+    fb.className = 'widget-feedback show' + (kind ? ' ' + kind : '');
+  }
+  function stepTo(w, n) {
+    var frames = $all(w, '.ow-frame');
+    n = Math.max(0, Math.min(frames.length - 1, n));
+    frames.forEach(function (f, i) { f.classList.toggle('on', i === n); });
+    w.setAttribute('data-frame', String(n));
+    var c = w.querySelector('.ow-step-count');
+    if (c) c.textContent = 'Step ' + (n + 1) + ' of ' + frames.length;
+    var back = w.querySelector('.ow-back'), next = w.querySelector('.ow-next');
+    if (back) back.disabled = n === 0;
+    if (next) next.disabled = n === frames.length - 1;
+  }
+  function resetExtra(w) {
+    $all(w, 'details').forEach(function (d) { d.removeAttribute('open'); });
+    var line = w.querySelector('.ow-line');
+    if (line) { line.innerHTML = ''; w.setAttribute('data-next', '0'); }
+    var pool = w.querySelector('.ow-pool');
+    if (pool) {
+      $all(w, '.ow-chip').sort(function (a, b) { return a.getAttribute('data-i') - b.getAttribute('data-i'); })
+        .forEach(function (c) { c.classList.remove('placed', 'selected'); pool.appendChild(c); });
+    }
+    $all(w, '.ow-bin-items').forEach(function (u) { u.innerHTML = ''; });
+    if ($all(w, '.ow-frame').length) stepTo(w, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var reset = t.closest('.widget-reset');
+    if (reset) { resetExtra(reset.closest('.optima-widget')); return; }
+    var w = t.closest('.optima-widget');
+    if (!w) return;
+
+    var chip = t.closest('.ow-order .ow-chip');
+    if (chip) {
+      var next = parseInt(w.getAttribute('data-next') || '0', 10);
+      var total = $all(w, '.ow-chip').length;
+      if (parseInt(chip.getAttribute('data-pos'), 10) === next) {
+        chip.classList.add('placed');
+        var li = document.createElement('li');
+        li.textContent = chip.textContent;
+        w.querySelector('.ow-line').appendChild(li);
+        w.setAttribute('data-next', String(next + 1));
+        if (next + 1 === total) showFb(w, w.getAttribute('data-done') || 'That is the whole sequence.', 'correct');
+        else showFb(w, 'Yes. What came next?', 'correct');
+      } else {
+        showFb(w, w.getAttribute('data-nudge') || 'Not the next one. Think about what had to come first.', 'incorrect');
+      }
+      return;
+    }
+
+    var sortChip = t.closest('.ow-sort .ow-chip');
+    if (sortChip) {
+      var was = sortChip.classList.contains('selected');
+      $all(w, '.ow-chip').forEach(function (c) { c.classList.remove('selected'); });
+      if (!was) sortChip.classList.add('selected');
+      return;
+    }
+    var binBtn = t.closest('.ow-sort .ow-bin-btn');
+    if (binBtn) {
+      var sel = w.querySelector('.ow-chip.selected');
+      if (!sel) { showFb(w, 'Tap one of the items first, then tap the group where it belongs.', ''); return; }
+      var bin = binBtn.closest('.ow-bin');
+      if (sel.getAttribute('data-bin') === bin.getAttribute('data-bin')) {
+        sel.classList.remove('selected');
+        sel.classList.add('placed');
+        var item = document.createElement('li');
+        item.textContent = sel.textContent;
+        bin.querySelector('.ow-bin-items').appendChild(item);
+        var left = $all(w, '.ow-chip:not(.placed)').length;
+        showFb(w, (sel.getAttribute('data-why') || 'Right.') + (left ? '' : ' ' + (w.getAttribute('data-done') || 'All sorted.')), 'correct');
+      } else {
+        showFb(w, sel.getAttribute('data-hint') || 'Not that group. Look again at what the lesson says.', 'incorrect');
+      }
+      return;
+    }
+
+    if (t.closest('.ow-back')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) - 1); return; }
+    if (t.closest('.ow-next')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) + 1); return; }
+  });
+  function initAll() { $all(document, '.ow-step').forEach(function (w) { stepTo(w, 0); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll); else initAll();
 })();
 </script>
 
