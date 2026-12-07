@@ -25,6 +25,28 @@
     .row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
     .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
     .widget-reset:hover { background: #FDF3E3; }
+    /* ---- Optima lesson widgets: sort, order, reveal, step (history-course engines, variant 1) ---- */
+    .ow-chip, .ow-bin-btn, .ow-nav button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; line-height: 1.4; }
+    .ow-chip:hover, .ow-bin-btn:hover, .ow-nav button:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    .ow-chip.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-feedback.correct { background: #D8F0DD; border-left-color: #2A9D5C; color: #1A6B3D; }
+    .widget-feedback.incorrect { background: #FDECEC; border-left-color: #C0392B; color: #8A1F16; }
+    .ow-reveal { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 8px; }
+    .ow-reveal summary { cursor: pointer; font-size: 15px; color: #0E1C42; line-height: 1.5; }
+    .ow-reveal-body { margin-top: 10px; padding: 10px 14px; border-left: 3px solid #C7922C; background: #FDF9F0; font-size: 15px; color: #1a2340; line-height: 1.55; border-radius: 4px; }
+    .ow-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .ow-chip.placed { display: none; }
+    .ow-line { margin: 0 0 10px 0; padding: 0 0 0 24px; font-size: 15px; color: #0E1C42; line-height: 1.55; }
+    .ow-line li { margin-bottom: 4px; }
+    .ow-line:empty { display: none; }
+    .ow-bins { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+    .ow-bin { flex: 1; min-width: 180px; background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 10px 12px; }
+    .ow-bin-btn { width: 100%; font-weight: 600; background: #F4F6FA; }
+    .ow-bin-items { list-style: none; margin: 8px 0 0 0; padding: 0; font-size: 14px; color: #1A6B3D; line-height: 1.45; }
+    .ow-bin-items li { background: #D8F0DD; border-left: 3px solid #2A9D5C; border-radius: 4px; padding: 5px 9px; margin-bottom: 5px; }
+    .ow-frame { display: none; }
+    .ow-frame.on { display: block; }
+    .ow-step-count { font-size: 13px; color: #6b7a99; }
 </style>
 </head>
 <body>
@@ -377,6 +399,17 @@
 
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Lewis addresses the Problem of Evil directly and acknowledges it was the argument that kept him from belief during his years as an atheist: "My argument against God was that the universe seemed so cruel and unjust." But he noticed something he considered decisive. His argument depended on a sense that the universe was <em>unjust</em>, a standard of justice by which he judged the universe inadequate. Where did that standard come from? If the universe is purely material, there is no standard of justice that applies to it at all; events simply happen. To call the universe cruel requires a standard of cruelty, and cruelty is a moral category that only makes sense if there is a Moral Law.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">"Thus in the very act of trying to prove that God did not exist&hellip; I found I was forced to assume that one part of reality, namely my idea of justice, was full of sense." This does not resolve the Problem of Evil; Lewis is not arguing suffering is actually good. He is arguing that the objection, stated as an argument against God, is philosophically unstable: it borrows its normative force from the very framework it is trying to undermine. A more careful version of the argument can avoid this trap by not calling the universe unjust, only by saying the world looks different from what we would expect if a perfectly good, all-powerful God existed. That more careful version survives Lewis's counter-move.</p>
+
+        <div class="optima-widget ow-step">
+          <div class="widget-kicker">&#9889; TRY IT &middot; LEWIS'S COUNTER-MOVE</div>
+          <div class="widget-question">Step through Lewis's reply to his own old argument.</div>
+            <div class="ow-frame"><strong>1. His old argument</strong><p style="font-size: 15px; color: #1a2340; line-height: 1.55; margin: 6px 0 0 0;">Lewis says: &quot;My argument against God was that the universe seemed so cruel and unjust.&quot;</p></div>
+            <div class="ow-frame"><strong>2. The hidden standard</strong><p style="font-size: 15px; color: #1a2340; line-height: 1.55; margin: 6px 0 0 0;">To call the universe unjust, he needed a standard of justice to judge it by.</p></div>
+            <div class="ow-frame"><strong>3. The question</strong><p style="font-size: 15px; color: #1a2340; line-height: 1.55; margin: 6px 0 0 0;">If the universe is purely material, events simply happen. Where would that standard come from? Cruelty is a moral category, and it only makes sense if there is a Moral Law.</p></div>
+            <div class="ow-frame"><strong>4. What this does and does not show</strong><p style="font-size: 15px; color: #1a2340; line-height: 1.55; margin: 6px 0 0 0;">It does not make suffering good. It shows the objection, put as &quot;the universe is unjust,&quot; borrows its force from the framework it attacks. A more careful version, that the world looks different from what a perfectly good, all-powerful God would lead us to expect, survives.</p></div>
+          <div class="ow-nav" style="display: flex; align-items: center; gap: 10px; margin-top: 10px;"><button class="ow-back">&larr; Back</button><span class="ow-step-count"></span><button class="ow-next">Next &rarr;</button></div>
+          <button class="widget-reset">Reset</button>
+        </div>
     </div>
 
     <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -454,6 +487,99 @@
       return;
     }
   });
+})();
+</script>
+
+<script>
+/* Optima lesson widgets: sort, order, reveal, step (copied from the history-course engine, variant 1). Added beside the reflect/select script above. */
+(function () {
+  'use strict';
+  function $all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function showFb(w, text, kind) {
+    var fb = w.querySelector('.widget-feedback');
+    if (!fb) return;
+    fb.textContent = text;
+    fb.className = 'widget-feedback show' + (kind ? ' ' + kind : '');
+  }
+  function stepTo(w, n) {
+    var frames = $all(w, '.ow-frame');
+    n = Math.max(0, Math.min(frames.length - 1, n));
+    frames.forEach(function (f, i) { f.classList.toggle('on', i === n); });
+    w.setAttribute('data-frame', String(n));
+    var c = w.querySelector('.ow-step-count');
+    if (c) c.textContent = 'Step ' + (n + 1) + ' of ' + frames.length;
+    var back = w.querySelector('.ow-back'), next = w.querySelector('.ow-next');
+    if (back) back.disabled = n === 0;
+    if (next) next.disabled = n === frames.length - 1;
+  }
+  function resetExtra(w) {
+    $all(w, 'details').forEach(function (d) { d.removeAttribute('open'); });
+    var line = w.querySelector('.ow-line');
+    if (line) { line.innerHTML = ''; w.setAttribute('data-next', '0'); }
+    var pool = w.querySelector('.ow-pool');
+    if (pool) {
+      $all(w, '.ow-chip').sort(function (a, b) { return a.getAttribute('data-i') - b.getAttribute('data-i'); })
+        .forEach(function (c) { c.classList.remove('placed', 'selected'); pool.appendChild(c); });
+    }
+    $all(w, '.ow-bin-items').forEach(function (u) { u.innerHTML = ''; });
+    if ($all(w, '.ow-frame').length) stepTo(w, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var reset = t.closest('.widget-reset');
+    if (reset) { resetExtra(reset.closest('.optima-widget')); return; }
+    var w = t.closest('.optima-widget');
+    if (!w) return;
+
+    var chip = t.closest('.ow-order .ow-chip');
+    if (chip) {
+      var next = parseInt(w.getAttribute('data-next') || '0', 10);
+      var total = $all(w, '.ow-chip').length;
+      if (parseInt(chip.getAttribute('data-pos'), 10) === next) {
+        chip.classList.add('placed');
+        var li = document.createElement('li');
+        li.textContent = chip.textContent;
+        w.querySelector('.ow-line').appendChild(li);
+        w.setAttribute('data-next', String(next + 1));
+        if (next + 1 === total) showFb(w, w.getAttribute('data-done') || 'That is the whole sequence.', 'correct');
+        else showFb(w, 'Yes. What came next?', 'correct');
+      } else {
+        showFb(w, w.getAttribute('data-nudge') || 'Not the next one. Think about what had to come first.', 'incorrect');
+      }
+      return;
+    }
+
+    var sortChip = t.closest('.ow-sort .ow-chip');
+    if (sortChip) {
+      var was = sortChip.classList.contains('selected');
+      $all(w, '.ow-chip').forEach(function (c) { c.classList.remove('selected'); });
+      if (!was) sortChip.classList.add('selected');
+      return;
+    }
+    var binBtn = t.closest('.ow-sort .ow-bin-btn');
+    if (binBtn) {
+      var sel = w.querySelector('.ow-chip.selected');
+      if (!sel) { showFb(w, 'Tap one of the items first, then tap the group where it belongs.', ''); return; }
+      var bin = binBtn.closest('.ow-bin');
+      if (sel.getAttribute('data-bin') === bin.getAttribute('data-bin')) {
+        sel.classList.remove('selected');
+        sel.classList.add('placed');
+        var item = document.createElement('li');
+        item.textContent = sel.textContent;
+        bin.querySelector('.ow-bin-items').appendChild(item);
+        var left = $all(w, '.ow-chip:not(.placed)').length;
+        showFb(w, (sel.getAttribute('data-why') || 'Right.') + (left ? '' : ' ' + (w.getAttribute('data-done') || 'All sorted.')), 'correct');
+      } else {
+        showFb(w, sel.getAttribute('data-hint') || 'Not that group. Look again at what the lesson says.', 'incorrect');
+      }
+      return;
+    }
+
+    if (t.closest('.ow-back')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) - 1); return; }
+    if (t.closest('.ow-next')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) + 1); return; }
+  });
+  function initAll() { $all(document, '.ow-step').forEach(function (w) { stepTo(w, 0); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll); else initAll();
 })();
 </script>
 
