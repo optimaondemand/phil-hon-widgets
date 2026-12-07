@@ -27,6 +27,28 @@
     .widget-reset:hover { background: #FDF3E3; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
+    /* ---- Optima lesson widgets: sort, order, reveal, step (history-course engines, variant 1) ---- */
+    .ow-chip, .ow-bin-btn, .ow-nav button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; line-height: 1.4; }
+    .ow-chip:hover, .ow-bin-btn:hover, .ow-nav button:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+    .ow-chip.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+    .widget-feedback.correct { background: #D8F0DD; border-left-color: #2A9D5C; color: #1A6B3D; }
+    .widget-feedback.incorrect { background: #FDECEC; border-left-color: #C0392B; color: #8A1F16; }
+    .ow-reveal { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 8px; }
+    .ow-reveal summary { cursor: pointer; font-size: 15px; color: #0E1C42; line-height: 1.5; }
+    .ow-reveal-body { margin-top: 10px; padding: 10px 14px; border-left: 3px solid #C7922C; background: #FDF9F0; font-size: 15px; color: #1a2340; line-height: 1.55; border-radius: 4px; }
+    .ow-pool { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .ow-chip.placed { display: none; }
+    .ow-line { margin: 0 0 10px 0; padding: 0 0 0 24px; font-size: 15px; color: #0E1C42; line-height: 1.55; }
+    .ow-line li { margin-bottom: 4px; }
+    .ow-line:empty { display: none; }
+    .ow-bins { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+    .ow-bin { flex: 1; min-width: 180px; background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 10px 12px; }
+    .ow-bin-btn { width: 100%; font-weight: 600; background: #F4F6FA; }
+    .ow-bin-items { list-style: none; margin: 8px 0 0 0; padding: 0; font-size: 14px; color: #1A6B3D; line-height: 1.45; }
+    .ow-bin-items li { background: #D8F0DD; border-left: 3px solid #2A9D5C; border-radius: 4px; padding: 5px 9px; margin-bottom: 5px; }
+    .ow-frame { display: none; }
+    .ow-frame.on { display: block; }
+    .ow-step-count { font-size: 13px; color: #6b7a99; }
 </style>
 </head>
 <body>
@@ -381,6 +403,23 @@
 
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Paley considers three ways a skeptic might resist the inference, and each is worth knowing because Hume will press exactly these pressure points. First: what if we had never seen a watch before? Paley says the inference is grounded in the watch's structure, not our prior knowledge of watchmaking. Second: what if the watch worked imperfectly? Even a defective watch is clearly the product of design; imperfection qualifies the inference, it does not erase it. Third: what if we simply do not know how the watch came to be? Ignorance of the details does not license doubt about whether a cause exists at all.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">These anticipatory replies reveal Paley as a careful arguer who knows the objections and addresses them before his opponent can raise them. You will see in Week 6 how David Hume, writing before Paley, had already pushed much harder on these same pressure points than Paley's replies acknowledge.</p>
+
+        <div class="optima-widget ow-sort" data-done="All three matched. Paley answers each objection before an opponent can raise it.">
+          <div class="widget-kicker">&#9889; TRY IT &middot; PALEY'S THREE REPLIES</div>
+          <div class="widget-question">Each objection has a reply. Tap a reply, then tap the objection it answers.</div>
+          <div class="ow-pool">
+            <button class="ow-chip" data-i="0" data-bin="0" data-why="Yes. The structure itself shows design." data-hint="Which objection is about our own prior experience?">The inference rests on the watch's structure, not on our knowledge of watchmaking.</button>
+            <button class="ow-chip" data-i="1" data-bin="1" data-why="Yes. Imperfection qualifies the inference but does not erase it." data-hint="Which objection is about the watch not working well?">Even a defective watch is clearly the product of design.</button>
+            <button class="ow-chip" data-i="2" data-bin="2" data-why="Yes. Not knowing how something was made does not mean it had no maker." data-hint="Which objection is about what we do not know?">Ignorance of the details does not license doubt that a cause exists.</button>
+          </div>
+          <div class="ow-bins">
+            <div class="ow-bin" data-bin="0"><button class="ow-bin-btn">What if we had never seen a watch before?</button><ul class="ow-bin-items"></ul></div>
+            <div class="ow-bin" data-bin="1"><button class="ow-bin-btn">What if the watch worked imperfectly?</button><ul class="ow-bin-items"></ul></div>
+            <div class="ow-bin" data-bin="2"><button class="ow-bin-btn">What if we do not know how it was made?</button><ul class="ow-bin-items"></ul></div>
+          </div>
+          <div class="widget-feedback"></div>
+          <button class="widget-reset">Reset</button>
+        </div>
     </div>
 
     <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -388,6 +427,20 @@
 
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Paley's favorite example is the eye: a transparent cornea, a lens that focuses light, a retina that converts light into signals the nervous system can interpret, each part precisely fitted to its function. "Were there no example in the world of contrivance except that of the eye, it would be alone sufficient to support the conclusion which we draw from it." <em>(Natural Theology, ch. 3)</em></p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">What Paley is offering is an <strong>argument from design</strong>, or teleological argument (<em>telos</em>, Greek for purpose): complex, purposively organized objects, when we encounter them anywhere else, are invariably the product of intelligent design; the natural world contains such objects; therefore the natural world is the product of intelligent design, by a designer supremely intelligent given the scale of what is designed. The argument proceeds by analogy: the natural world is <em>like</em> a watch; watches require watchmakers; therefore the natural world requires something like a watchmaker, only vastly more capable. How strong that analogy is, and whether it survives the differences between a watch and a living organism, is precisely what Hume presses in the <em>Dialogues</em>.</p>
+
+        <div class="optima-widget ow-order" data-done="That is the argument from design, also called the teleological argument. It works by analogy: the world is like a watch." data-nudge="Not yet. The argument starts with a general rule about designed objects before it looks at nature.">
+          <div class="widget-kicker">&#9889; TRY IT &middot; THE ARGUMENT FROM DESIGN</div>
+          <div class="widget-question">Tap the steps of Paley's argument in order.</div>
+          <div class="ow-pool">
+            <button class="ow-chip" data-i="0" data-pos="1">The natural world, with the eye as the great example, contains such objects.</button>
+            <button class="ow-chip" data-i="1" data-pos="3">The designer must be supremely intelligent, given the scale of what is designed.</button>
+            <button class="ow-chip" data-i="2" data-pos="0">Complex, purposively organized objects, wherever we meet them, are the product of intelligent design.</button>
+            <button class="ow-chip" data-i="3" data-pos="2">Therefore the natural world is the product of intelligent design.</button>
+          </div>
+          <ol class="ow-line"></ol>
+          <div class="widget-feedback"></div>
+          <button class="widget-reset">Reset</button>
+        </div>
     </div>
 
     <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -465,6 +518,99 @@
       return;
     }
   });
+})();
+</script>
+
+<script>
+/* Optima lesson widgets: sort, order, reveal, step (copied from the history-course engine, variant 1). Added beside the reflect/select script above. */
+(function () {
+  'use strict';
+  function $all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function showFb(w, text, kind) {
+    var fb = w.querySelector('.widget-feedback');
+    if (!fb) return;
+    fb.textContent = text;
+    fb.className = 'widget-feedback show' + (kind ? ' ' + kind : '');
+  }
+  function stepTo(w, n) {
+    var frames = $all(w, '.ow-frame');
+    n = Math.max(0, Math.min(frames.length - 1, n));
+    frames.forEach(function (f, i) { f.classList.toggle('on', i === n); });
+    w.setAttribute('data-frame', String(n));
+    var c = w.querySelector('.ow-step-count');
+    if (c) c.textContent = 'Step ' + (n + 1) + ' of ' + frames.length;
+    var back = w.querySelector('.ow-back'), next = w.querySelector('.ow-next');
+    if (back) back.disabled = n === 0;
+    if (next) next.disabled = n === frames.length - 1;
+  }
+  function resetExtra(w) {
+    $all(w, 'details').forEach(function (d) { d.removeAttribute('open'); });
+    var line = w.querySelector('.ow-line');
+    if (line) { line.innerHTML = ''; w.setAttribute('data-next', '0'); }
+    var pool = w.querySelector('.ow-pool');
+    if (pool) {
+      $all(w, '.ow-chip').sort(function (a, b) { return a.getAttribute('data-i') - b.getAttribute('data-i'); })
+        .forEach(function (c) { c.classList.remove('placed', 'selected'); pool.appendChild(c); });
+    }
+    $all(w, '.ow-bin-items').forEach(function (u) { u.innerHTML = ''; });
+    if ($all(w, '.ow-frame').length) stepTo(w, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var reset = t.closest('.widget-reset');
+    if (reset) { resetExtra(reset.closest('.optima-widget')); return; }
+    var w = t.closest('.optima-widget');
+    if (!w) return;
+
+    var chip = t.closest('.ow-order .ow-chip');
+    if (chip) {
+      var next = parseInt(w.getAttribute('data-next') || '0', 10);
+      var total = $all(w, '.ow-chip').length;
+      if (parseInt(chip.getAttribute('data-pos'), 10) === next) {
+        chip.classList.add('placed');
+        var li = document.createElement('li');
+        li.textContent = chip.textContent;
+        w.querySelector('.ow-line').appendChild(li);
+        w.setAttribute('data-next', String(next + 1));
+        if (next + 1 === total) showFb(w, w.getAttribute('data-done') || 'That is the whole sequence.', 'correct');
+        else showFb(w, 'Yes. What came next?', 'correct');
+      } else {
+        showFb(w, w.getAttribute('data-nudge') || 'Not the next one. Think about what had to come first.', 'incorrect');
+      }
+      return;
+    }
+
+    var sortChip = t.closest('.ow-sort .ow-chip');
+    if (sortChip) {
+      var was = sortChip.classList.contains('selected');
+      $all(w, '.ow-chip').forEach(function (c) { c.classList.remove('selected'); });
+      if (!was) sortChip.classList.add('selected');
+      return;
+    }
+    var binBtn = t.closest('.ow-sort .ow-bin-btn');
+    if (binBtn) {
+      var sel = w.querySelector('.ow-chip.selected');
+      if (!sel) { showFb(w, 'Tap one of the items first, then tap the group where it belongs.', ''); return; }
+      var bin = binBtn.closest('.ow-bin');
+      if (sel.getAttribute('data-bin') === bin.getAttribute('data-bin')) {
+        sel.classList.remove('selected');
+        sel.classList.add('placed');
+        var item = document.createElement('li');
+        item.textContent = sel.textContent;
+        bin.querySelector('.ow-bin-items').appendChild(item);
+        var left = $all(w, '.ow-chip:not(.placed)').length;
+        showFb(w, (sel.getAttribute('data-why') || 'Right.') + (left ? '' : ' ' + (w.getAttribute('data-done') || 'All sorted.')), 'correct');
+      } else {
+        showFb(w, sel.getAttribute('data-hint') || 'Not that group. Look again at what the lesson says.', 'incorrect');
+      }
+      return;
+    }
+
+    if (t.closest('.ow-back')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) - 1); return; }
+    if (t.closest('.ow-next')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) + 1); return; }
+  });
+  function initAll() { $all(document, '.ow-step').forEach(function (w) { stepTo(w, 0); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll); else initAll();
 })();
 </script>
 
