@@ -18,6 +18,7 @@
     .widget-feedback.show { display: block; }
     .widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
     .widget-reset:hover { background: #FDF3E3; }
+ (before
 </style>
 </head>
 <body>
@@ -324,6 +325,21 @@
 
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">"Philosophy" comes from the Greek <em>philos</em> (lover) and <em>sophia</em> (wisdom): the love of wisdom, not the possession of it. The course began with the <em>Apology</em>, where Socrates, on trial for his life, told his jurors that the unexamined life is not worth living. He meant this as a claim about what human beings are: creatures capable of asking why they believe what they believe, testing assumptions against the best arguments available, and revising their views in the light of reason. To live without this examination is not wicked; it is, in Plato's later image, like being chained in a cave and taking shadows for reality, a limitation that could, in principle, be overcome. Philosophy is the practice of overcoming it.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Over this semester you examined five great questions. <strong>What is philosophy?</strong> (Module 1) you saw what it looks like to ask for definitions, test them, and reach aporia rather than settling for shallow answers. <strong>Does God exist?</strong> (Module 2) you engaged Aquinas, Paley, Hume, and Lewis, learning to hold a serious question without needing to settle it. <strong>What is the soul?</strong> (Module 3) you saw that brilliant minds have answered differently, and came away with a richer sense of what any adequate answer would need to explain. <strong>What is the good life?</strong> (Module 4) you studied Plato, Mill, Kant, and Aristotle and saw that their disagreement reflects genuine philosophical depth, not mere confusion. <strong>What is the good life together?</strong> (Module 5) you studied Hobbes, Aristotle, and Plato again, and saw that the question of how we should live together is inseparable from everything that came before it.</p>
+
+        <div class="optima-widget ow-order" data-done="That is the whole course, from the examined life to the good life together." data-nudge="Not the next one. Think back to how the course moved, from the trial of Socrates toward living together.">
+          <div class="widget-kicker">&#9889; TRY IT &middot; THE FIVE QUESTIONS</div>
+          <div class="widget-question">Tap the five great questions in the order the course examined them.</div>
+          <div class="ow-pool">
+            <button class="ow-chip" data-i="0" data-pos="4">What is the good life together?</button>
+            <button class="ow-chip" data-i="1" data-pos="1">Does God exist?</button>
+            <button class="ow-chip" data-i="2" data-pos="0">What is philosophy?</button>
+            <button class="ow-chip" data-i="3" data-pos="3">What is the good life?</button>
+            <button class="ow-chip" data-i="4" data-pos="2">What is the soul?</button>
+          </div>
+          <ol class="ow-line"></ol>
+          <div class="widget-feedback"></div>
+          <button class="widget-reset">Reset</button>
+        </div>
     </div>
 
     <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -331,6 +347,13 @@
 
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">The figure at the center of the <em>Republic</em>'s final image is not the philosopher contemplating the sun. It is the philosopher who has seen the sun and returned to the cave. The examined life is not merely a private achievement, a solitary journey toward wisdom ending in personal illumination. It is oriented outward, toward governing, teaching, and serving the community that made the education possible. Philosophy is not an escape from the world; it is preparation for engaging the world better.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Socrates himself did not contemplate the Forms in isolation. He walked around Athens, talking to generals and poets and craftsmen, asking what justice is, what piety is, whether they really knew what they thought they knew. He made enemies. He was tried and executed. And yet, according to Plato's account, he had no regrets on the day of his death: "I say that it is the greatest good for a man to discuss virtue every day... for the unexamined life is not worth living for a human being." (<em>Apology</em>, 38a)</p>
+
+        <div class="optima-widget ow-reveal-w">
+          <div class="widget-kicker">&#9889; TRY IT &middot; MORE THAN A PRIVATE JOURNEY?</div>
+          <div class="widget-question">Socrates walked around Athens questioning generals, poets, and craftsmen. Is the examined life only a private achievement?</div>
+          <details class="ow-reveal"><summary>In your notebook, write your answer in a sentence. Then tap here to compare.</summary><div class="ow-reveal-body" data-ra-skip>The lesson says no. The examined life is oriented outward, toward governing, teaching, and serving the community that made the education possible. Philosophy is not an escape from the world; it is preparation for engaging the world better.</div></details>
+          <button class="widget-reset">Reset</button>
+        </div>
     </div>
 
     <div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -409,6 +432,99 @@
       return;
     }
   });
+})();
+</script>
+
+<script>
+/* Optima lesson widgets: sort, order, reveal, step (copied from the history-course engine, variant 1). Added beside the reflect/select script above. */
+(function () {
+  'use strict';
+  function $all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function showFb(w, text, kind) {
+    var fb = w.querySelector('.widget-feedback');
+    if (!fb) return;
+    fb.textContent = text;
+    fb.className = 'widget-feedback show' + (kind ? ' ' + kind : '');
+  }
+  function stepTo(w, n) {
+    var frames = $all(w, '.ow-frame');
+    n = Math.max(0, Math.min(frames.length - 1, n));
+    frames.forEach(function (f, i) { f.classList.toggle('on', i === n); });
+    w.setAttribute('data-frame', String(n));
+    var c = w.querySelector('.ow-step-count');
+    if (c) c.textContent = 'Step ' + (n + 1) + ' of ' + frames.length;
+    var back = w.querySelector('.ow-back'), next = w.querySelector('.ow-next');
+    if (back) back.disabled = n === 0;
+    if (next) next.disabled = n === frames.length - 1;
+  }
+  function resetExtra(w) {
+    $all(w, 'details').forEach(function (d) { d.removeAttribute('open'); });
+    var line = w.querySelector('.ow-line');
+    if (line) { line.innerHTML = ''; w.setAttribute('data-next', '0'); }
+    var pool = w.querySelector('.ow-pool');
+    if (pool) {
+      $all(w, '.ow-chip').sort(function (a, b) { return a.getAttribute('data-i') - b.getAttribute('data-i'); })
+        .forEach(function (c) { c.classList.remove('placed', 'selected'); pool.appendChild(c); });
+    }
+    $all(w, '.ow-bin-items').forEach(function (u) { u.innerHTML = ''; });
+    if ($all(w, '.ow-frame').length) stepTo(w, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var reset = t.closest('.widget-reset');
+    if (reset) { resetExtra(reset.closest('.optima-widget')); return; }
+    var w = t.closest('.optima-widget');
+    if (!w) return;
+
+    var chip = t.closest('.ow-order .ow-chip');
+    if (chip) {
+      var next = parseInt(w.getAttribute('data-next') || '0', 10);
+      var total = $all(w, '.ow-chip').length;
+      if (parseInt(chip.getAttribute('data-pos'), 10) === next) {
+        chip.classList.add('placed');
+        var li = document.createElement('li');
+        li.textContent = chip.textContent;
+        w.querySelector('.ow-line').appendChild(li);
+        w.setAttribute('data-next', String(next + 1));
+        if (next + 1 === total) showFb(w, w.getAttribute('data-done') || 'That is the whole sequence.', 'correct');
+        else showFb(w, 'Yes. What came next?', 'correct');
+      } else {
+        showFb(w, w.getAttribute('data-nudge') || 'Not the next one. Think about what had to come first.', 'incorrect');
+      }
+      return;
+    }
+
+    var sortChip = t.closest('.ow-sort .ow-chip');
+    if (sortChip) {
+      var was = sortChip.classList.contains('selected');
+      $all(w, '.ow-chip').forEach(function (c) { c.classList.remove('selected'); });
+      if (!was) sortChip.classList.add('selected');
+      return;
+    }
+    var binBtn = t.closest('.ow-sort .ow-bin-btn');
+    if (binBtn) {
+      var sel = w.querySelector('.ow-chip.selected');
+      if (!sel) { showFb(w, 'Tap one of the items first, then tap the group where it belongs.', ''); return; }
+      var bin = binBtn.closest('.ow-bin');
+      if (sel.getAttribute('data-bin') === bin.getAttribute('data-bin')) {
+        sel.classList.remove('selected');
+        sel.classList.add('placed');
+        var item = document.createElement('li');
+        item.textContent = sel.textContent;
+        bin.querySelector('.ow-bin-items').appendChild(item);
+        var left = $all(w, '.ow-chip:not(.placed)').length;
+        showFb(w, (sel.getAttribute('data-why') || 'Right.') + (left ? '' : ' ' + (w.getAttribute('data-done') || 'All sorted.')), 'correct');
+      } else {
+        showFb(w, sel.getAttribute('data-hint') || 'Not that group. Look again at what the lesson says.', 'incorrect');
+      }
+      return;
+    }
+
+    if (t.closest('.ow-back')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) - 1); return; }
+    if (t.closest('.ow-next')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) + 1); return; }
+  });
+  function initAll() { $all(document, '.ow-step').forEach(function (w) { stepTo(w, 0); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll); else initAll();
 })();
 </script>
 
