@@ -27,6 +27,7 @@
     .widget-reset:hover { background: #FDF3E3; }
     .ow-scale .widget-options { justify-content: space-between; }
     .ow-scale .widget-options button { flex: 1; text-align: center; }
+ (before 
 </style>
 </head>
 <body>
@@ -377,6 +378,20 @@
 
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">Glaucon sharpens the challenge further by imagining two people side by side: one perfectly just but reputed a criminal, suffering every social and legal penalty of apparent injustice; the other perfectly unjust but reputed perfectly just, enjoying every reward, esteem, wealth, power, while doing exactly as he pleases. If justice were truly good in itself, the first person's life should still be worth choosing. Is that plausible? Socrates cannot simply point to the rewards of justice, because Glaucon has deliberately routed all the rewards to the unjust man. His brother Adeimantus adds a final piece: everyone who praises justice praises it for its consequences, never for what it does to the soul of the person who has it. Until someone shows that justice is worth having independent of reputation, the rational strategy looks like this: appear just, and be strategic underneath.</p>
         <p style="font-size: 17px; color: #1a2340; line-height: 1.65; margin: 0 0 10px 0;">This is not cynicism for its own sake. Glaucon says explicitly that he wants justice to be genuinely valuable; he simply has not heard an argument that shows it. Answering him will require Socrates to develop a full theory of the soul, the city, and the good, which is the project of the entire <em>Republic</em>, and which Module 4 will track through Plato's own answer, then Mill's, Kant's, and Aristotle's.</p>
+
+        <div class="optima-widget ow-step" data-frame="0">
+          <div class="widget-kicker">&#9889; TRY IT &middot; THE TWO LIVES</div>
+          <div class="ow-frame on"><div class="widget-question"><strong>The first life.</strong> One person is perfectly just but is reputed a criminal. He suffers every social and legal penalty of apparent injustice. If justice is truly good in itself, his life should still be worth choosing. Is that plausible?</div></div>
+          <div class="ow-frame"><div class="widget-question"><strong>The second life.</strong> The other person is perfectly unjust but is reputed perfectly just. He enjoys every reward, esteem, wealth, and power, while doing exactly as he pleases.</div></div>
+          <div class="ow-frame"><div class="widget-question"><strong>Socrates’s problem.</strong> Socrates cannot simply point to the rewards of justice, because Glaucon has routed all the rewards to the unjust man. Adeimantus adds that everyone who praises justice praises it for its consequences, never for what it does to the soul of the person who has it.</div></div>
+          <div class="ow-frame"><div class="widget-question"><strong>The strategy.</strong> Until someone shows that justice is worth having independent of reputation, the rational strategy looks like this: appear just, and be strategic underneath. Glaucon says he wants justice to be genuinely valuable; he has simply not heard an argument that shows it.</div></div>
+          <div class="ow-nav" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;">
+            <button class="ow-back" type="button">&larr; Back</button>
+            <button class="ow-next" type="button">Next &rarr;</button>
+            <span class="ow-step-count"></span>
+          </div>
+          <button class="widget-reset">Reset</button>
+        </div>
     </div>
 
     <div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
@@ -440,6 +455,99 @@
       return;
     }
   });
+})();
+</script>
+
+<script>
+/* Optima lesson widgets: sort, order, reveal, step (copied from the history-course engine, variant 1). Added beside the reflect/select script above. */
+(function () {
+  'use strict';
+  function $all(root, sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); }
+  function showFb(w, text, kind) {
+    var fb = w.querySelector('.widget-feedback');
+    if (!fb) return;
+    fb.textContent = text;
+    fb.className = 'widget-feedback show' + (kind ? ' ' + kind : '');
+  }
+  function stepTo(w, n) {
+    var frames = $all(w, '.ow-frame');
+    n = Math.max(0, Math.min(frames.length - 1, n));
+    frames.forEach(function (f, i) { f.classList.toggle('on', i === n); });
+    w.setAttribute('data-frame', String(n));
+    var c = w.querySelector('.ow-step-count');
+    if (c) c.textContent = 'Step ' + (n + 1) + ' of ' + frames.length;
+    var back = w.querySelector('.ow-back'), next = w.querySelector('.ow-next');
+    if (back) back.disabled = n === 0;
+    if (next) next.disabled = n === frames.length - 1;
+  }
+  function resetExtra(w) {
+    $all(w, 'details').forEach(function (d) { d.removeAttribute('open'); });
+    var line = w.querySelector('.ow-line');
+    if (line) { line.innerHTML = ''; w.setAttribute('data-next', '0'); }
+    var pool = w.querySelector('.ow-pool');
+    if (pool) {
+      $all(w, '.ow-chip').sort(function (a, b) { return a.getAttribute('data-i') - b.getAttribute('data-i'); })
+        .forEach(function (c) { c.classList.remove('placed', 'selected'); pool.appendChild(c); });
+    }
+    $all(w, '.ow-bin-items').forEach(function (u) { u.innerHTML = ''; });
+    if ($all(w, '.ow-frame').length) stepTo(w, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var reset = t.closest('.widget-reset');
+    if (reset) { resetExtra(reset.closest('.optima-widget')); return; }
+    var w = t.closest('.optima-widget');
+    if (!w) return;
+
+    var chip = t.closest('.ow-order .ow-chip');
+    if (chip) {
+      var next = parseInt(w.getAttribute('data-next') || '0', 10);
+      var total = $all(w, '.ow-chip').length;
+      if (parseInt(chip.getAttribute('data-pos'), 10) === next) {
+        chip.classList.add('placed');
+        var li = document.createElement('li');
+        li.textContent = chip.textContent;
+        w.querySelector('.ow-line').appendChild(li);
+        w.setAttribute('data-next', String(next + 1));
+        if (next + 1 === total) showFb(w, w.getAttribute('data-done') || 'That is the whole sequence.', 'correct');
+        else showFb(w, 'Yes. What came next?', 'correct');
+      } else {
+        showFb(w, w.getAttribute('data-nudge') || 'Not the next one. Think about what had to come first.', 'incorrect');
+      }
+      return;
+    }
+
+    var sortChip = t.closest('.ow-sort .ow-chip');
+    if (sortChip) {
+      var was = sortChip.classList.contains('selected');
+      $all(w, '.ow-chip').forEach(function (c) { c.classList.remove('selected'); });
+      if (!was) sortChip.classList.add('selected');
+      return;
+    }
+    var binBtn = t.closest('.ow-sort .ow-bin-btn');
+    if (binBtn) {
+      var sel = w.querySelector('.ow-chip.selected');
+      if (!sel) { showFb(w, 'Tap one of the items first, then tap the group where it belongs.', ''); return; }
+      var bin = binBtn.closest('.ow-bin');
+      if (sel.getAttribute('data-bin') === bin.getAttribute('data-bin')) {
+        sel.classList.remove('selected');
+        sel.classList.add('placed');
+        var item = document.createElement('li');
+        item.textContent = sel.textContent;
+        bin.querySelector('.ow-bin-items').appendChild(item);
+        var left = $all(w, '.ow-chip:not(.placed)').length;
+        showFb(w, (sel.getAttribute('data-why') || 'Right.') + (left ? '' : ' ' + (w.getAttribute('data-done') || 'All sorted.')), 'correct');
+      } else {
+        showFb(w, sel.getAttribute('data-hint') || 'Not that group. Look again at what the lesson says.', 'incorrect');
+      }
+      return;
+    }
+
+    if (t.closest('.ow-back')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) - 1); return; }
+    if (t.closest('.ow-next')) { stepTo(w, parseInt(w.getAttribute('data-frame') || '0', 10) + 1); return; }
+  });
+  function initAll() { $all(document, '.ow-step').forEach(function (w) { stepTo(w, 0); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll); else initAll();
 })();
 </script>
 
